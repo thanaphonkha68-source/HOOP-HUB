@@ -1,0 +1,3716 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOOP HUB: 5x5 &amp; 3x3 — คู่มือกติกาบาสเกตบอล FIBA ครบจบในที่เดียว</title>
+  <meta name="description" content="เว็บเพื่อการศึกษาภาษาไทย รวมความรู้กติกาบาสเกตบอล FIBA ฉบับ 5x5 และ 3x3 พร้อมผังสนามโต้ตอบ ควิซ และกระดานคะแนนใช้งานจริง">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F26B21' stroke='%230B1226' stroke-width='2'/%3E%3Cpath d='M2 16h28M16 2v28M6 6c6 6 6 14 0 20M26 6c-6 6-6 14 0 20' fill='none' stroke='%230B1226' stroke-width='2'/%3E%3C/svg%3E">
+  <script>(()=>{const d=document.documentElement;d.classList.add('js');let t=null;try{t=localStorage.getItem('hoop_theme_choice')}catch(_){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})();</script>
+  <style>
+    /* =========================
+       CSS VARIABLES & THEME
+       ========================= */
+    :root {
+      --bg: #F7F4EF;
+      --card: #FFFFFF;
+      --text: #121A33;
+      --muted: #4A556E;
+      --border: #E8E2D8;
+      --surface-alt: #EFEAE1;
+      --nav-bg: rgba(247, 244, 239, 0.82);
+
+      --orange: #F26B21;
+      --orange-rgb: 242, 107, 33;
+      --turq: #14C8B4;
+      --turq-rgb: 20, 200, 180;
+      --yellow: #FFC83D;
+      --red: #E53935;
+      --green: #18A957;
+
+      --accent: var(--orange);
+      --accent-rgb: var(--orange-rgb);
+      --accent-ink: #0B1226;
+      --accent-text: #B84409;
+
+      --shadow-sm: 0 4px 14px rgba(18, 26, 51, 0.06);
+      --shadow-md: 0 12px 32px rgba(18, 26, 51, 0.10);
+      --shadow-lg: 0 20px 56px rgba(18, 26, 51, 0.16);
+
+      --radius: 20px;
+      --radius-sm: 12px;
+      --s1: 8px;
+      --s2: 16px;
+      --s3: 24px;
+      --s4: 32px;
+      --s6: 48px;
+      --s8: 64px;
+
+      --font-head: 'Kanit', system-ui, sans-serif;
+      --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+      --font-num: 'Orbitron', ui-monospace, monospace;
+      --nav-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0A0F1F;
+      --card: #131A33;
+      --text: #F4F6FF;
+      --muted: #A9B4D0;
+      --border: #26304F;
+      --surface-alt: #182240;
+      --nav-bg: rgba(10, 15, 31, 0.82);
+      --accent-text: #FF8C4C;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.50);
+    }
+
+    body.theme-3x3 {
+      --accent: var(--turq);
+      --accent-rgb: var(--turq-rgb);
+      --accent-ink: #061C1A;
+      --accent-text: #0C7E71;
+    }
+    [data-theme="dark"] body.theme-3x3,
+    html[data-theme="dark"] body.theme-3x3 {
+      --accent-text: #2CE6D2;
+    }
+
+    /* =========================
+       RESET & BASE
+       ========================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      body { font-size: 17px; }
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; }
+    img, svg { max-width: 100%; display: block; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--s2);
+    }
+    @media (min-width: 640px) {
+      .container { padding: 0 var(--s3); }
+    }
+
+    .section {
+      padding: var(--s8) 0;
+      position: relative;
+    }
+    @media (min-width: 900px) {
+      .section { padding: 88px 0; }
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+    }
+
+    .section-head {
+      margin-bottom: var(--s4);
+      max-width: 720px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent-text);
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--s1);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: background-color 0.4s ease;
+    }
+    .section-title {
+      font-size: clamp(1.85rem, 4.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: var(--s1);
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Card base */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: var(--s3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    /* Reveal animation */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tilt effect (desktop pointer only) */
+    .tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(var(--accent-rgb), 0.42); }
+    .btn-orange {
+      background: var(--orange);
+      color: #0B1226;
+      box-shadow: 0 10px 28px rgba(242, 107, 33, 0.38);
+    }
+    .btn-orange:hover { transform: translateY(-2px); }
+    .btn-turq {
+      background: var(--turq);
+      color: #061C1A;
+      box-shadow: 0 10px 28px rgba(20, 200, 180, 0.38);
+    }
+    .btn-turq:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 8px;
+      z-index: 200;
+      background: var(--yellow);
+      color: #0B1226;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    /* =========================
+       NAVBAR & MOBILE MENU
+       ========================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      transition: background-color 0.4s ease;
+    }
+    .brand span em {
+      font-style: normal;
+      color: var(--accent-text);
+      transition: color 0.4s ease;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 2px;
+      align-items: center;
+    }
+    @media (min-width: 1120px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      display: block;
+      padding: 6px 7px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+    @media (min-width: 1260px) {
+      .nav-links { gap: 4px; }
+      .nav-links a { padding: 6px 10px; font-size: 0.88rem; }
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-ink);
+      background: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.35s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: scale(1.05); }
+
+    .burger {
+      display: grid;
+    }
+    @media (min-width: 1120px) {
+      .burger { display: none; }
+    }
+
+    /* Reading progress bar */
+    .read-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--yellow));
+      transition: background 0.4s ease;
+    }
+
+    /* Mobile fullscreen menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 15, 31, 0.97);
+      color: #F4F6FF;
+      display: flex;
+      flex-direction: column;
+      padding: var(--s3);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .mobile-menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--s3);
+    }
+    .mobile-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .mobile-menu-list li {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu.open .mobile-menu-list li {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: calc(var(--i) * 35ms);
+    }
+    .mobile-menu-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #F4F6FF;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .mobile-menu-list a.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* =========================
+       1. HERO
+       ========================= */
+    .hero {
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + var(--s4)) 0 var(--s6);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 32%, rgba(242, 107, 33, 0.34), transparent 46%),
+                  radial-gradient(circle at 15% 85%, rgba(20, 200, 180, 0.20), transparent 42%),
+                  linear-gradient(155deg, #070C1A 0%, #0E1733 52%, #14224A 100%);
+      color: #F4F6FF;
+    }
+    .hero-court-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+    .hero-court-bg path,
+    .hero-court-bg line,
+    .hero-court-bg circle,
+    .hero-court-bg rect {
+      stroke: #FFC83D;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 3600;
+      stroke-dashoffset: 3600;
+      animation: drawCourt 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawCourt {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 200, 61, 0.35);
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #FFC83D;
+      margin-bottom: var(--s2);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 9vw, 6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: var(--s2);
+      background: linear-gradient(100deg, #FF7A2F 0%, #F26B21 40%, #FFC83D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-title span { display: block; }
+
+    .hero-sub {
+      color: #CED7F0;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      max-width: 580px;
+      margin-bottom: var(--s3);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: var(--s4);
+    }
+    .hero-ctas .btn {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 580px;
+    }
+    @media (min-width: 540px) {
+      .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 12px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-num {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      color: #FFC83D;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: #CED7F0;
+      margin-top: 4px;
+    }
+
+    /* Bouncing SVG basketball */
+    .ball-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s2) 0;
+      min-height: 220px;
+    }
+    .bounce-ball-wrap {
+      width: clamp(136px, 32vw, 220px);
+      transform-origin: center bottom;
+      animation: hoopBounce 1.15s infinite;
+      will-change: transform;
+    }
+    .ball-shadow {
+      width: clamp(100px, 24vw, 160px);
+      height: 18px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65), transparent 72%);
+      animation: shadowPulse 1.15s infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes hoopBounce {
+      0%, 100% {
+        transform: translateY(-48px) scale(0.98, 1.02);
+        animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+      }
+      45% {
+        transform: translateY(10px) scale(1.06, 0.90);
+        animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+      55% {
+        transform: translateY(14px) scale(1.12, 0.84);
+        animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(0.62); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    /* =========================
+       2. HISTORY TIMELINE
+       ========================= */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+      display: grid;
+      gap: var(--s3);
+    }
+    @media (min-width: 768px) {
+      .timeline { padding-left: 0; }
+    }
+    .tl-track {
+      position: absolute;
+      left: 14px;
+      top: 8px;
+      bottom: 8px;
+      width: 4px;
+      border-radius: 99px;
+      background: var(--border);
+    }
+    @media (min-width: 768px) {
+      .tl-track { left: 50%; transform: translateX(-50%); }
+    }
+    .tl-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--orange), var(--yellow), var(--turq));
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+    .tl-ball {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      max-width: none;
+      margin-left: -14px;
+      margin-top: -14px;
+      z-index: 3;
+      will-change: transform;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
+
+    .tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 768px) {
+      .tl-item {
+        grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+        align-items: center;
+      }
+      .tl-item:nth-child(odd) .tl-card { grid-column: 1; text-align: right; }
+      .tl-item:nth-child(even) .tl-card { grid-column: 3; text-align: left; }
+    }
+    .tl-dot {
+      position: absolute;
+      left: -28px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 4px solid var(--orange);
+      z-index: 2;
+    }
+    .tl-item.is-3x3 .tl-dot { border-color: var(--turq); }
+    @media (min-width: 768px) {
+      .tl-dot {
+        position: relative;
+        left: auto;
+        top: auto;
+        grid-column: 2;
+        justify-self: center;
+      }
+    }
+    .tl-year {
+      display: inline-block;
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0B1226;
+      background: var(--orange);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tl-item.is-3x3 .tl-year { background: var(--turq); color: #061C1A; }
+    .tl-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .tl-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* =========================
+       3 & 4. BENTO GRID (5x5 / 3x3)
+       ========================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+    }
+    @media (min-width: 640px) {
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 980px) {
+      .bento-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bento-wide { grid-column: span 2; }
+    }
+    .bento-card {
+      padding: 0;
+      overflow: hidden;
+      border-top: 4px solid var(--orange);
+    }
+    .rules-3x3-wrap .bento-card {
+      border-top-color: var(--turq);
+    }
+    .rules-3x3-wrap {
+      background:
+        radial-gradient(circle at 92% 10%, rgba(20, 200, 180, 0.12), transparent 40%),
+        repeating-linear-gradient(135deg, transparent, transparent 22px, rgba(20, 200, 180, 0.03) 22px, rgba(20, 200, 180, 0.03) 44px),
+        var(--surface-alt);
+    }
+    .bento-h {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: normal;
+    }
+    .bento-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      text-align: left;
+      padding: var(--s3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bento-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(242, 107, 33, 0.14);
+      color: #B84409;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .bento-icon { color: #FF995E; }
+    .rules-3x3-wrap .bento-icon {
+      background: rgba(20, 200, 180, 0.16);
+      color: #0C7E71;
+    }
+    [data-theme="dark"] .rules-3x3-wrap .bento-icon { color: #36ECD8; }
+    .bento-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+    .bento-card.open .bento-plus {
+      transform: rotate(45deg);
+      background: var(--orange);
+      color: #0B1226;
+      border-color: var(--orange);
+    }
+    .rules-3x3-wrap .bento-card.open .bento-plus {
+      background: var(--turq);
+      border-color: var(--turq);
+      color: #061C1A;
+    }
+    .bento-title {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .bento-summary {
+      display: block;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 400;
+    }
+    .js .bento-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .bento-body-inner {
+      padding: 0 var(--s3) var(--s3);
+      border-top: 1px dashed var(--border);
+      padding-top: var(--s2);
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .bento-body-inner ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .dyk-box {
+      margin-top: var(--s3);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: var(--s3);
+      border-radius: var(--radius);
+      border-left: 6px solid var(--yellow);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    .dyk-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #0B1226;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* =========================
+       5. 5x5 VS 3x3
+       ========================= */
+    .vs-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+      position: relative;
+      align-items: stretch;
+    }
+    @media (min-width: 820px) {
+      .vs-wrap {
+        grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+    .vs-col {
+      padding: var(--s3);
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 2px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+    .vs-col.is-5 { border-color: rgba(242, 107, 33, 0.55); }
+    .vs-col.is-3 { border-color: rgba(20, 200, 180, 0.55); }
+    .vs-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .vs-col-head h3 { font-size: 1.5rem; }
+    .vs-pill {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #0B1226;
+    }
+    .vs-col.is-5 .vs-pill { background: var(--orange); }
+    .vs-col.is-3 .vs-pill { background: var(--turq); }
+    .vs-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+    .vs-row:last-child { border-bottom: 0; }
+    .vs-row span { color: var(--muted); }
+    .vs-row strong { text-align: right; }
+
+    .vs-center {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--yellow), var(--turq));
+      color: #0B1226;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(242, 107, 33, 0.35);
+      z-index: 2;
+    }
+
+    /* =========================
+       6. RULE CHANGES 2026
+       ========================= */
+    .new-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #0B1226;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .changes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+    }
+    @media (min-width: 780px) {
+      .changes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .change-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .before-after {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 520px) {
+      .before-after { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; }
+    }
+    .ba-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .ba-old {
+      background: rgba(229, 57, 53, 0.10);
+      border: 1px solid rgba(229, 57, 53, 0.28);
+    }
+    .ba-new {
+      background: rgba(24, 169, 87, 0.12);
+      border: 1px solid rgba(24, 169, 87, 0.35);
+    }
+    .ba-arrow {
+      text-align: center;
+      font-weight: 800;
+      color: var(--accent-text);
+      font-size: 1.2rem;
+    }
+    .ba-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+
+    /* Severity meter (split into 2 independent tracks) */
+    .severity-card { margin-top: var(--s3); }
+    .sev-group { margin-top: 18px; }
+    .sev-group-title {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .severity-bar {
+      height: 16px;
+      border-radius: 999px;
+      margin: 8px 0 12px;
+      position: relative;
+    }
+    .severity-bar.contact {
+      background: linear-gradient(90deg, #FFC83D 0%, #E53935 100%);
+    }
+    .severity-bar.tech {
+      background: linear-gradient(90deg, #14C8B4 0%, #F26B21 100%);
+    }
+    .severity-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .severity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .sev-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--c);
+      font-size: 0.88rem;
+    }
+    .sev-item strong { display: block; font-family: var(--font-head); font-size: 0.95rem; margin-bottom: 2px; }
+    .sev-dq {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-head);
+    }
+    .sev-dq.no { background: rgba(20, 200, 180, 0.16); color: #0C7E71; }
+    [data-theme="dark"] .sev-dq.no { color: #36ECD8; }
+    .sev-dq.yes { background: rgba(229, 57, 53, 0.16); color: #B71C1C; }
+    [data-theme="dark"] .sev-dq.yes { color: #FF8A80; }
+
+    /* =========================
+       7. COURT & EQUIPMENT
+       ========================= */
+    .seg-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      gap: 4px;
+      margin-bottom: var(--s3);
+    }
+    .seg-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .seg-tab.active[data-mode="5x5"] { background: var(--orange); color: #0B1226; }
+    .seg-tab.active[data-mode="3x3"] { background: var(--turq); color: #061C1A; }
+    .led-board .seg-tab:not(.active) { color: #CED7F0; }
+
+    .court-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .court-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
+    }
+    .court-stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--s2);
+      box-shadow: var(--shadow-sm);
+    }
+    .court-svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      touch-action: manipulation;
+    }
+    .court-zone {
+      cursor: pointer;
+      transition: fill 0.25s ease, filter 0.25s ease, stroke-width 0.2s ease;
+    }
+    .court-zone:hover { filter: brightness(1.12); }
+    .court-zone.active-zone {
+      filter: drop-shadow(0 0 10px rgba(255, 200, 61, 0.95));
+      stroke: #FFC83D !important;
+      stroke-width: 4px !important;
+    }
+    .court-panel h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .court-dim {
+      display: inline-block;
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent-text);
+      margin-bottom: 12px;
+    }
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: var(--s3);
+    }
+    .equip-chip {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .equip-chip strong { display: block; font-family: var(--font-head); color: var(--accent-text); }
+
+    /* =========================
+       8. POSITIONS & SKILLS
+       ========================= */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .pos-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .pos-dot { cursor: pointer; }
+    .pos-dot circle.bg { transition: transform 0.2s ease, fill 0.25s ease; transform-box: fill-box; transform-origin: center; }
+    .pos-dot:hover circle.bg,
+    .pos-dot.active circle.bg { transform: scale(1.16); fill: #FFC83D; }
+    .pos-dot.active text { fill: #0B1226; }
+    .pos-note-3x3 {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid var(--turq);
+      background: rgba(20, 200, 180, 0.10);
+      font-size: 0.92rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: var(--s3);
+    }
+    .skill-card h4 { font-size: 1.05rem; margin-bottom: 4px; color: var(--accent-text); }
+    .skill-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* =========================
+       9. SIGNALS & GLOSSARY
+       ========================= */
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: var(--s3);
+    }
+    @media (min-width: 720px) {
+      .signals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1020px) {
+      .signals-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .signal-card {
+      text-align: center;
+      padding: var(--s2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .signal-svg-wrap {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: rgba(var(--accent-rgb), 0.10);
+      display: grid;
+      place-items: center;
+      color: var(--accent-text);
+    }
+    .signal-card h4 { font-size: 0.98rem; }
+    .signal-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: var(--s2);
+      max-width: 520px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .gloss-card h4 { font-family: var(--font-head); font-size: 1.05rem; color: var(--accent-text); margin-bottom: 4px; }
+    .gloss-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* =========================
+       10. COMPETITIONS
+       ========================= */
+    .comp-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+    }
+    @media (min-width: 820px) {
+      .comp-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .comp-group { border-top: 5px solid var(--orange); }
+    .comp-group.is-3 { border-top-color: var(--turq); }
+    .comp-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .comp-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-head);
+      font-weight: 600;
+    }
+    .comp-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #0B1226;
+      font-family: var(--font-num);
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .comp-group.is-3 .comp-num { background: var(--turq); }
+
+    /* =========================
+       11. QUIZ
+       ========================= */
+    .quiz-shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quiz-progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin: 12px 0 var(--s2);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent), var(--yellow));
+      transition: transform 0.35s ease;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .quiz-q {
+      font-size: 1.25rem;
+      margin: var(--s2) 0;
+    }
+    .quiz-opts {
+      display: grid;
+      gap: 10px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+    .quiz-opt.correct {
+      border-color: var(--green);
+      background: rgba(24, 169, 87, 0.14);
+    }
+    .quiz-opt.wrong {
+      border-color: var(--red);
+      background: rgba(229, 57, 53, 0.12);
+    }
+    .quiz-explain {
+      margin-top: var(--s2);
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--green);
+      font-size: 0.94rem;
+    }
+    .quiz-explain.wrong { border-left-color: var(--red); }
+    .quiz-result {
+      text-align: center;
+      padding: var(--s3) var(--s2);
+    }
+    .score-ring-wrap {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      margin: 0 auto var(--s2);
+    }
+    .score-ring-text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 1.9rem;
+    }
+    .rank-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #0B1226;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: var(--s2);
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    /* =========================
+       12. LIVE LED SCOREBOARD
+       ========================= */
+    .led-board {
+      background: #070B16;
+      color: #F4F6FF;
+      border: 2px solid #243154;
+      border-radius: 24px;
+      padding: var(--s2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 640px) {
+      .led-board { padding: var(--s3); }
+    }
+    .led-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: var(--s2);
+      border-bottom: 1px solid #1E2947;
+      margin-bottom: var(--s2);
+    }
+    .led-alert {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 200, 61, 0.16);
+      border: 1px solid #FFC83D;
+      color: #FFD96E;
+      font-family: var(--font-head);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--s2);
+      font-size: 0.95rem;
+    }
+    .led-alert.show { display: block; }
+    .led-alert.win {
+      background: rgba(24, 169, 87, 0.25);
+      border-color: #2CE684;
+      color: #9AFFC8;
+      font-size: 1.05rem;
+    }
+    .led-alert.danger {
+      background: rgba(229, 57, 53, 0.22);
+      border-color: #FF625E;
+      color: #FFB1AE;
+    }
+
+    .led-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s2);
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .led-grid { grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr); }
+    }
+    .led-team {
+      background: #0D1429;
+      border: 1px solid #222F52;
+      border-radius: 18px;
+      padding: var(--s2);
+      text-align: center;
+      display: grid;
+      gap: 10px;
+    }
+    .led-name {
+      background: transparent;
+      border: 1px dashed #344470;
+      border-radius: 10px;
+      color: #F4F6FF;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 8px;
+      width: 100%;
+    }
+    .led-score {
+      font-family: var(--font-num);
+      font-size: clamp(3rem, 11vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #FFC83D;
+      text-shadow: 0 0 18px rgba(255, 200, 61, 0.45);
+    }
+    .led-team.b .led-score {
+      color: #2CE6D2;
+      text-shadow: 0 0 18px rgba(20, 200, 180, 0.45);
+    }
+    .led-score-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .led-btn {
+      min-width: 52px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #2E3D68;
+      background: #162040;
+      color: #F4F6FF;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+    .led-btn:hover { background: #22305E; }
+    .led-btn:active { transform: scale(0.95); }
+    .led-btn.big { background: #F26B21; color: #0B1226; border-color: #F26B21; }
+    .led-btn.big-t { background: #14C8B4; color: #061C1A; border-color: #14C8B4; }
+    .led-btn.warn { background: #FFC83D; color: #0B1226; border-color: #FFC83D; }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #B4C0DE;
+    }
+    .dot {
+      display: inline-block;
+      vertical-align: middle;
+      width: 14px;
+      height: 14px;
+      margin: 0 2px;
+      border-radius: 50%;
+      background: #1E2A4A;
+      border: 1px solid #354777;
+    }
+    .dot.foul-on { background: #FF5252; border-color: #FF8A80; box-shadow: 0 0 8px rgba(255, 82, 82, 0.7); }
+    .dot.to-on { background: #FFC83D; border-color: #FFE082; box-shadow: 0 0 8px rgba(255, 200, 61, 0.65); }
+
+    .led-center {
+      background: #0D1429;
+      border: 1px solid #222F52;
+      border-radius: 18px;
+      padding: var(--s2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      order: -1;
+    }
+    @media (min-width: 860px) {
+      .led-center { order: 0; }
+    }
+    .period-pill {
+      font-family: var(--font-num);
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #1C2747;
+      color: #FFC83D;
+      font-weight: 700;
+    }
+    .game-clock {
+      font-family: var(--font-num);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #FF5252;
+      text-shadow: 0 0 16px rgba(255, 82, 82, 0.55);
+      letter-spacing: 0.04em;
+    }
+    .shot-ring {
+      position: relative;
+      width: 108px;
+      height: 108px;
+    }
+    .shot-val {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-num);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #F4F6FF;
+    }
+    .led-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .poss-arrow {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      color: #B4C0DE;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .poss-arrow b { color: #FFC83D; font-size: 1.15rem; }
+
+    /* =========================
+       13. SOURCES & FOOTER
+       ========================= */
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .ref-item {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ref-item a {
+      color: var(--accent-text);
+      font-weight: 600;
+      word-break: break-all;
+      font-size: 0.92rem;
+    }
+    .ref-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .footer {
+      position: relative;
+      padding: var(--s6) 0 var(--s4);
+      background: #0A0F1F;
+      color: #CED7F0;
+      text-align: center;
+      overflow: hidden;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-court {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 8px;
+    }
+    .footer strong { color: #FFFFFF; font-family: var(--font-head); font-size: 1.1rem; }
+
+    /* Rolling scroll-to-top basketball */
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      width: 50px;
+      height: 50px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32));
+    }
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .to-top svg { width: 50px; height: 50px; will-change: transform; }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .hero-court-bg path, .hero-court-bg line, .hero-court-bg circle, .hero-court-bg rect {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+    @media (min-width:768px){.tl-item>*{grid-row:1}}
+    .bounce-ball-wrap svg{width:100%;height:auto}
+    @media (max-width:899px){.hero{padding-top:var(--nav-h)}.ball-stage{order:-1;min-height:0;padding:52px 0 0}.bounce-ball-wrap{width:96px}.ball-shadow{width:72px}}
+    .led-score-btns .big,.led-score-btns .big-t{flex:1;min-width:0;min-height:56px;font-size:1.3rem;padding:0 4px}
+    .led-score-btns [data-score$="-1"]{flex-basis:100%}
+    .led-btn:disabled{opacity:.35;cursor:not-allowed}
+    @media (max-width:859px){
+      .led-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .led-center{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px}
+      .led-center .game-clock{order:-2}
+      .led-center .shot-ring{order:-1;width:72px;height:72px}
+      .shot-ring svg{width:72px;height:72px}.shot-val{font-size:1.4rem}
+      .led-team{padding:8px;gap:6px;min-width:0}.led-score{font-size:3rem}.led-score-btns{gap:4px}
+    }
+    .vs-center{width:112px;height:112px;font-size:3rem}
+    @media (min-width:820px){.vs-wrap{grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr)}.vs-center{width:168px;height:168px;font-size:5rem}}
+    .tl-card p,.skill-card p,.gloss-card p,.signal-card p,.change-card p,.card p[style],.container>p[style],.bento-summary,.bento-body-inner,.vs-row,.ba-box,.sev-item,.pos-note-3x3,.quiz-explain,.ref-item a,.ref-date,.court-legend,#sbRuleNote{font-size:1rem!important}
+    .search-input{font-size:1rem}.search-input::placeholder{color:var(--muted)}
+    .court-legend{display:none;margin:12px 0 0;padding-left:20px}
+    .court-svg[style*="none"]+.court-legend{display:none}
+    .seg-tab{white-space:nowrap}.pos-dot text{font-size:18px}
+    .court-zone:focus-visible{stroke:#FFC83D!important;stroke-width:5px!important}
+    @media (max-width:640px){.court-svg g[pointer-events="none"]{display:none}.court-svg:not([style*="none"])+.court-legend{display:block}}
+    html:not(.js) #svgCourt3{display:block!important}html:not(.js) .court-svg+.court-legend{display:block!important}
+    @media (max-width:480px){#court .seg-tab .dim{display:none}}
+    :root:not([data-theme="dark"]){--accent-text:#9A3600}
+    :root:not([data-theme="dark"]) body.theme-3x3{--accent-text:#096358}
+    .sev-dq.no{color:#096358}.sev-dq.yes{color:#9B1212}
+    #rules-3x3{--accent:var(--turq);--accent-rgb:var(--turq-rgb);--accent-text:#096358}
+    [data-theme="dark"] #rules-3x3{--accent-text:#2CE6D2}
+    .js .card.reveal{transition:opacity .6s ease,transform .25s ease,box-shadow .25s ease,border-color .35s ease,background-color .35s ease}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="HOOP HUB หน้าแรก">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1226" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3v18M5.5 5.5c3.5 4 3.5 9 0 13M18.5 5.5c-3.5 4-3.5 9 0 13"/>
+          </svg>
+        </span>
+        <span>HOOP <em>HUB</em></span>
+      </a>
+
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#history">ประวัติ</a></li>
+          <li><a href="#rules-5x5">5x5</a></li>
+          <li><a href="#rules-3x3">3x3</a></li>
+          <li><a href="#vs">VS</a></li>
+          <li><a href="#changes-2026">2026</a></li>
+          <li><a href="#court">สนาม</a></li>
+          <li><a href="#positions">ตำแหน่ง</a></li>
+          <li><a href="#signals">สัญญาณมือ</a></li>
+          <li><a href="#competitions">การแข่งขัน</a></li>
+          <li><a href="#quiz">ควิซ</a></li>
+          <li><a href="#scoreboard">กระดานคะแนน</a></li>
+          <li><a href="#sources">อ้างอิง</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับโหมดมืด/สว่าง">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+        <button class="icon-btn burger" id="menuOpen" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- MOBILE FULLSCREEN MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="เมนูนำทางมือถือ" inert>
+    <div class="mobile-menu-top">
+      <span style="font-family:var(--font-head);font-weight:800;font-size:1.2rem;">HOOP HUB: 5x5 &amp; 3x3</span>
+      <button class="icon-btn" id="menuClose" type="button" aria-label="ปิดเมนู" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);">✕</button>
+    </div>
+    <ul class="mobile-menu-list" id="mobileNav">
+      <li style="--i:0"><a href="#home">1. หน้าแรก <span>→</span></a></li>
+      <li style="--i:1"><a href="#history">2. ประวัติบาสเกตบอล <span>→</span></a></li>
+      <li style="--i:2"><a href="#rules-5x5">3. กติกา 5x5 <span>→</span></a></li>
+      <li style="--i:3"><a href="#rules-3x3">4. กติกา 3x3 <span>→</span></a></li>
+      <li style="--i:4"><a href="#vs">5. 5x5 VS 3x3 <span>→</span></a></li>
+      <li style="--i:5"><a href="#changes-2026">6. กติกาใหม่ 2026 <span>→</span></a></li>
+      <li style="--i:6"><a href="#court">7. สนามและอุปกรณ์ <span>→</span></a></li>
+      <li style="--i:7"><a href="#positions">8. ตำแหน่งและทักษะ <span>→</span></a></li>
+      <li style="--i:8"><a href="#signals">9. สัญญาณมือและคำศัพท์ <span>→</span></a></li>
+      <li style="--i:9"><a href="#competitions">10. การแข่งขันสำคัญ <span>→</span></a></li>
+      <li style="--i:10"><a href="#quiz">11. ควิซท้าความแม่น <span>→</span></a></li>
+      <li style="--i:11"><a href="#scoreboard">12. กระดานคะแนนใช้จริง <span>→</span></a></li>
+      <li style="--i:12"><a href="#sources">13. แหล่งอ้างอิงและเครดิต <span>→</span></a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero" id="home" data-section="home">
+      <svg class="hero-court-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="60" y="50" width="1080" height="600" rx="8"/>
+        <line x1="600" y1="50" x2="600" y2="650"/>
+        <circle cx="600" cy="350" r="95"/>
+        <rect x="60" y="220" width="210" height="260"/>
+        <rect x="930" y="220" width="210" height="260"/>
+        <path d="M60 110 H185 A260 260 0 0 1 185 590 H60"/>
+        <path d="M1140 110 H1015 A260 260 0 0 0 1015 590 H1140"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">🏀 คู่มือกติกา FIBA ฉบับ 2026</span>
+          <h1 class="hero-title">
+            <span>เข้าใจกติกา</span>
+            <span>เล่นได้ทุกสนาม</span>
+          </h1>
+          <p class="hero-sub">
+            ศูนย์รวมความรู้บาสเกตบอล <strong>HOOP HUB: 5x5 &amp; 3x3</strong> ภาษาไทยที่อ่านง่าย ครบตั้งแต่ประวัติ กติกาใหม่ปี 2026 ผังสนามตามสัดส่วนจริง ควิซทดสอบ ไปจนถึงกระดานคะแนนใช้แข่งจริง
+          </p>
+          <div class="hero-ctas">
+            <a href="#rules-5x5" class="btn btn-orange">สำรวจ 5x5</a>
+            <a href="#rules-3x3" class="btn btn-turq">สำรวจ 3x3</a>
+          </div>
+          <div class="hero-stats" aria-label="ตัวเลขสำคัญของกติกา">
+            <div class="stat-pill">
+              <div class="stat-num" data-count="24">24</div>
+              <div class="stat-label">วินาที ช็อตคล็อก 5x5</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" data-count="12">12</div>
+              <div class="stat-label">วินาที ช็อตคล็อก 3x3</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" data-count="21">21</div>
+              <div class="stat-label">แต้ม ปิดเกม 3x3</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" data-count="6.75" data-dec="2">6.75</div>
+              <div class="stat-label">ม. ระยะเส้นโค้ง</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ball-stage" aria-hidden="true">
+          <div class="bounce-ball-wrap">
+            <svg viewBox="0 0 200 200" width="220" height="220">
+              <defs>
+                <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFA047"/>
+                  <stop offset="48%" stop-color="#F26B21"/>
+                  <stop offset="100%" stop-color="#9E3108"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="92" fill="url(#ballGrad)" stroke="#1A0F0A" stroke-width="5"/>
+              <path d="M8 100 H192" stroke="#1A0F0A" stroke-width="4.5" fill="none"/>
+              <path d="M100 8 V192" stroke="#1A0F0A" stroke-width="4.5" fill="none"/>
+              <path d="M34 32 C76 74 76 126 34 168" stroke="#1A0F0A" stroke-width="4.5" fill="none"/>
+              <path d="M166 32 C124 74 124 126 166 168" stroke="#1A0F0A" stroke-width="4.5" fill="none"/>
+              <ellipse cx="70" cy="56" rx="22" ry="12" transform="rotate(-28 70 56)" fill="rgba(255,255,255,0.22)"/>
+            </svg>
+          </div>
+          <div class="ball-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HISTORY TIMELINE -->
+    <section class="section" id="history" data-section="history">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">History</span>
+          <h2 class="section-title">ประวัติศาสตร์จากตะกร้าลูกพีชสู่โอลิมปิก</h2>
+          <p class="section-desc">เลื่อนลงเพื่อดูเส้นไทม์ไลน์เติมสีพร้อมลูกบาสที่กลิ้งตามจังหวะเวลาสำคัญของโลกบาสเกตบอล</p>
+        </div>
+
+        <div class="timeline" id="timelineWrap">
+          <div class="tl-track" aria-hidden="true">
+            <div class="tl-fill" id="tlFill"></div>
+            <svg class="tl-ball" id="tlBall" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="16" fill="#F26B21" stroke="#121A33" stroke-width="2.5"/>
+              <path d="M2 18h32M18 2v32M7 7c6 7 6 15 0 22M29 7c-6 7-6 15 0 22" stroke="#121A33" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">ธ.ค. 1891</span><h3>จุดกำเนิดบาสเกตบอล</h3><p>ดร.เจมส์ ไนสมิธ คิดค้นบาสที่เมืองสปริงฟิลด์ สหรัฐอเมริกา โดยใช้ตะกร้าใส่ลูกพีชเป็นห่วง</p></div></article>
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">18 มิ.ย. 1932</span><h3>ก่อตั้ง FIBA</h3><p>สหพันธ์บาสเกตบอลนานาชาติถือกำเนิดขึ้นที่เมืองเจนีวา โดย 8 ชาติผู้ก่อตั้ง</p></div></article>
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">1936</span><h3>บาสชายเข้าโอลิมปิก</h3><p>บาสเกตบอลชายได้บรรจุแข่งขันในมหกรรมโอลิมปิกครั้งแรกที่กรุงเบอร์ลิน</p></div></article>
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">1950</span><h3>ชิงแชมป์โลกชายครั้งแรก</h3><p>การแข่งขันชิงแชมป์โลกประเภททีมชายเปิดฉากครั้งแรกที่ประเทศอาร์เจนตินา</p></div></article>
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">1953</span><h3>ชิงแชมป์โลกหญิงครั้งแรก</h3><p>ตามมาด้วยชิงแชมป์โลกประเภททีมหญิงครั้งแรกที่ประเทศชิลี</p></div></article>
+          <article class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">1976</span><h3>บาสหญิงเข้าโอลิมปิก</h3><p>บาสเกตบอลหญิงก้าวเข้าสู่เวทีโอลิมปิกอย่างเป็นทางการ</p></div></article>
+          <article class="tl-item is-3x3 reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">2010</span><h3>3x3 แจ้งเกิดในยูธโอลิมปิก</h3><p>บาสเกตบอล 3x3 ถูกนำมาแข่งในกีฬายูธโอลิมปิกที่สิงคโปร์</p></div></article>
+          <article class="tl-item is-3x3 reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">2012</span><h3>3x3 World Cup &amp; World Tour</h3><p>จัด 3x3 World Cup ครั้งแรกที่เอเธนส์ พร้อมเปิดฤดูกาลทัวร์สตรีทบอลระดับโลก</p></div></article>
+          <article class="tl-item is-3x3 reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">2017</span><h3>IOC บรรจุ 3x3 ในโอลิมปิก</h3><p>คณะกรรมการโอลิมปิกสากลรับรอง 3x3 เป็นชนิดกีฬาชิงเหรียญโอลิมปิกอย่างเป็นทางการ</p></div></article>
+          <article class="tl-item is-3x3 reveal"><span class="tl-dot" aria-hidden="true"></span><div class="card tl-card tilt"><span class="tl-year">2021</span><h3>3x3 โอลิมปิกครั้งแรก</h3><p>3x3 ประเดิมสนามโอลิมปิกจริงในโตเกียว 2020 (แข่งขันปี 2021)</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RULES 5x5 -->
+    <section class="section section-alt" id="rules-5x5" data-section="rules-5x5">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FIBA 5x5 Rules</span>
+          <h2 class="section-title">กติกา 5x5 แบบเจาะลึก</h2>
+          <p class="section-desc">แตะการ์ดแต่ละใบเพื่อขยายอ่านรายละเอียดครบทั้งเวลา แต้ม นาฬิกาช็อต การผิดระเบียบ ฟาวล์ และเวลานอก</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">เวลาแข่งขันและการเริ่มเกม</span>
+              <span class="bento-summary">4 ควอเตอร์ ๆ ละ 10 นาที • เริ่มด้วยจัมป์บอล</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>แบ่งเป็น <strong>4 ควอเตอร์ ๆ ละ 10 นาที</strong></li>
+              <li>พักครึ่ง <strong>15 นาที</strong> และพักระหว่างควอเตอร์ <strong>2 นาที</strong></li>
+              <li>หากเสมอ ต่อเวลาช่วงละ <strong>5 นาที</strong> จนกว่าจะมีผู้ชนะ</li>
+              <li>เริ่มเกมด้วยจัมป์บอล จากนั้นใช้การสลับการครองบอลตามลูกศร</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">การนับแต้ม</span>
+              <span class="bento-summary">ชู้ตโทษ 1 • ในเส้น 2 • นอกเส้น 3</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>ชู้ตโทษลงห่วงได้ <strong>1 แต้ม</strong></li>
+              <li>ยิงลงในเขตเส้น 3 แต้มได้ <strong>2 แต้ม</strong></li>
+              <li>ยิงลงนอกเส้นโค้ง 6.75 ม. ได้ <strong>3 แต้ม</strong></li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">ผู้เล่นและเบอร์เสื้อ</span>
+              <span class="bento-summary">ในสนาม 5 คน • ในทีมไม่เกิน 12 คน</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>ลงสนามทีมละ <strong>5 คน</strong></li>
+              <li>รายชื่อในทีมไม่เกิน <strong>12 คน</strong></li>
+              <li>เบอร์เสื้อใช้ได้ <strong>0, 00 และ 1–99</strong></li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">ช็อตคล็อกและกฎนับวินาที (24 / 14 / 8 / 5 / 3)</span>
+              <span class="bento-summary">ช็อตคล็อก 24 วินาที รีเซ็ต 14 เมื่อฝ่ายรุกเก็บรีบาวด์หลังโดนห่วง</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li><strong>24 / 14 วินาที:</strong> บอลชู้ตต้องหลุดมือก่อนสัญญาณ 24 วินาทีดัง แล้วโดนห่วงหรือลงห่วง ถ้าบอลโดนห่วงแล้วฝ่ายรุกเก็บได้เอง เริ่มใหม่ที่ <strong>14 วินาที</strong></li>
+              <li><strong>3 วินาที:</strong> ห้ามผู้เล่นฝ่ายรุกอยู่ในเขตใต้แป้นคู่แข่งเกิน 3 วินาที</li>
+              <li><strong>5 วินาที (ส่งเข้าเล่น):</strong> ต้องส่งบอลเข้าสนามภายใน 5 วินาที</li>
+              <li><strong>5 วินาที (ถูกประกบ):</strong> ถูกประกบใกล้ในระยะ 1 ม. ต้องส่ง ชู้ต หรือเลี้ยงภายใน 5 วินาที</li>
+              <li><strong>8 วินาที:</strong> พาบอลข้ามแดนหลังสู่แดนหน้าภายใน 8 วินาที</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">การผิดระเบียบ (Violations)</span>
+              <span class="bento-summary">Traveling • Double dribble • บอลกลับแดนหลัง • Goaltending</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li><strong>Traveling:</strong> การรวบบอลขณะเคลื่อนที่แล้วก้าวได้ <strong>2 ก้าว</strong> หากเกินหรือเดินผิดจังหวะถือว่าผิดระเบียบ</li>
+              <li><strong>Double dribble:</strong> เลี้ยงบอลแล้วจับสองมือ จากนั้นกลับมาเลี้ยงซ้ำ</li>
+              <li><strong>บอลกลับแดนหลัง:</strong> ทีมที่ครองบอลในแดนหน้าแตะบอลเป็นคนสุดท้าย แล้วคนทีมเดียวกันแตะเป็นคนแรกเมื่อบอลกลับแดนหลัง</li>
+              <li><strong>Goaltending / Basket interference:</strong> แตะบอลชู้ตที่อยู่เหนือระดับห่วงทั้งลูกขณะลอยลงหรือหลังกระทบแป้น หรือแตะห่วง/แป้นขณะบอลอยู่บนห่วง</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">ฟาวล์บุคคลและฟาวล์ทีม</span>
+              <span class="bento-summary">ครบ 5 ออก • ทีมครบ 4 ในควอเตอร์เสียชู้ตโทษ 2 ครั้ง</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li><strong>ฟาวล์ตอนชู้ต:</strong> หากลงนับแต้มและชู้ตโทษเพิ่ม <strong>1 ครั้ง</strong> หากไม่ลงชู้ตโทษ <strong>2 หรือ 3 ครั้ง</strong> ตามระยะ</li>
+              <li><strong>ผู้เล่นฟาวล์ครบ 5 ครั้ง</strong> ต้องออกจากสนาม</li>
+              <li><strong>ทีมฟาวล์ครบ 4 ครั้ง</strong> ในควอเตอร์ ฟาวล์ต่อไป (คนถูกฟาวล์ไม่ได้ชู้ต) ได้ชู้ตโทษ <strong>2 ครั้ง</strong> ยกเว้นฟาวล์ของฝ่ายรุก</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">เวลานอก (Timeout)</span>
+              <span class="bento-summary">ครั้งละ 1 นาที • ครึ่งแรก 2 • ครึ่งหลัง 3 • OT ครั้งละ 1</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>เวลานอกครั้งละ <strong>1 นาที</strong></li>
+              <li>ครึ่งแรกใช้ได้ <strong>2 ครั้ง</strong> ครึ่งหลังใช้ได้ <strong>3 ครั้ง</strong></li>
+              <li>2 นาทีสุดท้ายของควอเตอร์ 4 ใช้ได้ไม่เกิน <strong>2 ครั้ง</strong></li>
+              <li>ช่วงต่อเวลาได้ทีมละ <strong>1 ครั้ง</strong> ต่อช่วงต่อเวลา</li>
+            </ul></div></div>
+          </article>
+        </div>
+
+        <aside class="dyk-box reveal">
+          <span class="dyk-badge">รู้หรือไม่</span>
+          <p>เส้น 3 แต้มของ FIBA มีรัศมี <strong>6.75 ม.</strong> แต่ช่วงมุมสนามจะเป็นเส้นตรงขนานเส้นข้าง ห่างจากเส้นข้าง <strong>0.90 ม.</strong> และเขตใต้แป้นกว้าง <strong>4.90 ม.</strong> ส่วนเบอร์เสื้อ <strong>0</strong> และ <strong>00</strong> ถือเป็นคนละหมายเลขกันในทีมเดียวกันได้ตามกติกา FIBA</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. RULES 3x3 -->
+    <section class="section rules-3x3-wrap" id="rules-3x3" data-section="rules-3x3" data-theme-accent="3x3">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FIBA 3x3 Rules • 2026</span>
+          <h2 class="section-title">กติกา 3x3 สไตล์สตรีทบอล</h2>
+          <p class="section-desc">เกมเร็ว ห่วงเดียว ครึ่งสนาม ไม่มีพักครึ่ง แตะเพื่อขยายรายละเอียดกติกา 3x3 ฉบับ 2026</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">เวลา 21 แต้ม และการต่อเวลา</span>
+              <span class="bento-summary">10 นาที หรือถึง 21 แต้มก่อนชนะ • OT ใครได้ 2 แต้มก่อนชนะ</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>เล่น <strong>10 นาที</strong> หรือใครทำถึง <strong>21 แต้มก่อนชนะ</strong> (ใช้เฉพาะเวลาปกติ)</li>
+              <li>หากครบเวลาแล้วเสมอ พัก <strong>1 นาที</strong> แล้วต่อเวลา ใครทำได้ <strong>2 แต้มก่อนชนะ</strong></li>
+              <li>เริ่มด้วยการโยนเหรียญ ผู้ชนะเลือกครองบอลตอนเริ่มเกมหรือตอนต่อเวลา</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">การนับแต้มและผู้เล่น</span>
+              <span class="bento-summary">ในเส้น 1 • นอกเส้น 2 • ทีมละ 3 + สำรอง 1</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>ในเส้นโค้งและชู้ตโทษได้ <strong>1 แต้ม</strong></li>
+              <li>นอกเส้นโค้ง 6.75 ม. ได้ <strong>2 แต้ม</strong></li>
+              <li>ทีมละ <strong>3 คน</strong> สำรอง <strong>1 คน</strong> และ <strong>ไม่มีโค้ชสั่งจากข้างสนาม</strong></li>
+              <li>ใช้ลูกบอล 3x3 ขนาดเบอร์ 6 น้ำหนักเบอร์ 7</li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">ช็อตคล็อกและเวลานอก</span>
+              <span class="bento-summary">ช็อตคล็อก 12 วินาที • เวลานอกทีมละ 1 ครั้ง 30 วินาที</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>ช็อตคล็อกเพียง <strong>12 วินาที</strong> เร่งจังหวะเกมให้เร็วตลอดเวลา</li>
+              <li>เวลานอกทีมละ <strong>1 ครั้ง</strong> นาน <strong>30 วินาที</strong></li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9l-3-3m3 3l3-3"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">เคลียร์บอล เช็กบอล และการถ่วงเกม</span>
+              <span class="bento-summary">เสียแต้มต้องออกนอกเส้นโค้ง • บอลตายเช็กบอลด้านบน</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li>หลังเสียแต้ม ให้เลี้ยงหรือส่งบอลจากใต้ห่วงออกนอกเส้นโค้ง (Clear)</li>
+              <li>ฝ่ายรับได้บอล (รีบาวด์ สตีล บล็อก) ต้องพาออกนอกเส้นก่อน ส่วนฝ่ายรุกรีบาวด์เองเล่นต่อได้เลย</li>
+              <li>หลังบอลตาย ใช้การ <strong>เช็กบอล</strong> แลกบอลกันนอกเส้นโค้งด้านบน</li>
+              <li>ห้ามถ่วงเกม และเมื่อเคลียร์บอลแล้ว ห้ามเลี้ยงในเส้นโดยหันหลังหรือข้างให้ห่วงเกิน <strong>3 วินาที</strong></li>
+            </ul></div></div>
+          </article>
+
+          <article class="card bento-card bento-wide reveal tilt">
+            <h3 class="bento-h"><button class="bento-trigger" type="button" aria-expanded="false">
+              <span class="bento-head-row">
+                <span class="bento-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span class="bento-plus" aria-hidden="true">+</span>
+              </span>
+              <span class="bento-title">ระบบฟาวล์ 3x3 (ฉบับ 2026)</span>
+              <span class="bento-summary">ฟาวล์ทีม 7–9 ชู้ตโทษ 2 • 10+ ชู้ตโทษ 2 + ครองบอล</span>
+            </button></h3>
+            <div class="bento-body"><div class="bento-body-inner"><ul>
+              <li><strong>ฟาวล์ตอนชู้ต:</strong> ลงได้ชู้ตโทษเพิ่ม <strong>1</strong>, ในเส้นไม่ลง <strong>1</strong>, นอกเส้นไม่ลง <strong>2</strong> (ตั้งแต่ฟาวล์ทีมครั้งที่ <strong>7</strong> ใช้โทษฟาวล์ทีมแทน)</li>
+              <li><strong>ฟาวล์ทีมครั้งที่ 7–9:</strong> ชู้ตโทษ <strong>2 ครั้ง</strong></li>
+              <li><strong>ฟาวล์ทีมครั้งที่ 10 ขึ้นไป:</strong> ชู้ตโทษ <strong>2 ครั้ง และได้ครองบอล</strong></li>
+              <li><strong>Technical foul:</strong> คู่แข่งชู้ตโทษ <strong>1 ครั้ง</strong></li>
+              <li><strong>Unsportsmanlike &amp; Disqualifying:</strong> นับเป็นฟาวล์ทีม <strong>2 ครั้ง</strong> (3x3 ยังคงใช้คำว่า Unsportsmanlike)</li>
+              <li><strong>ไม่มีการออกเพราะฟาวล์บุคคลครบจำนวน</strong> แต่ได้ Unsportsmanlike <strong>2 ครั้ง</strong> ถูกตัดสิทธิ์</li>
+            </ul></div></div>
+          </article>
+        </div>
+
+        <aside class="dyk-box reveal" style="border-left-color:var(--turq);">
+          <span class="dyk-badge" style="background:var(--turq);color:#061C1A;">รู้หรือไม่</span>
+          <p>ลูกบาส <strong>3x3</strong> มีเอกลักษณ์ไม่เหมือนใครคือ <strong>ขนาดเบอร์ 6</strong> แต่น้ำหนักเท่า <strong>เบอร์ 7</strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. 5x5 VS 3x3 -->
+    <section class="section" id="vs" data-section="vs">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Head-to-Head</span>
+          <h2 class="section-title">5x5 VS 3x3 ต่างกันตรงไหน?</h2>
+          <p class="section-desc">เทียบจุดสำคัญแบบฝั่งต่อฝั่ง บนมือถือจะเรียงเป็นการ์ดอ่านง่าย</p>
+        </div>
+
+        <div class="vs-wrap">
+          <article class="vs-col is-5 reveal tilt">
+            <div class="vs-col-head">
+              <h3>5x5</h3>
+              <span class="vs-pill">FULL COURT</span>
+            </div>
+            <div class="vs-row"><span>ขนาดสนาม</span><strong>28 × 15 ม. (2 ห่วง)</strong></div>
+            <div class="vs-row"><span>ผู้เล่นในสนาม / ทีม</span><strong>5 คน / ไม่เกิน 12 คน</strong></div>
+            <div class="vs-row"><span>ลูกบอล</span><strong>ชายเบอร์ 7 / หญิงเบอร์ 6</strong></div>
+            <div class="vs-row"><span>เวลาแข่ง</span><strong>4 Q × 10 นาที</strong></div>
+            <div class="vs-row"><span>เงื่อนไขจบเกม</span><strong>หมดเวลา (เสมอ OT 5 นาที)</strong></div>
+            <div class="vs-row"><span>แต้มยิง / ชู้ตโทษ</span><strong>2 และ 3 แต้ม / โทษ 1</strong></div>
+            <div class="vs-row"><span>ช็อตคล็อก</span><strong>24 วิ (รีเซ็ต 14 วิ)</strong></div>
+            <div class="vs-row"><span>เวลานอก</span><strong>1 นาที (H1: 2 / H2: 3 / OT: 1)</strong></div>
+            <div class="vs-row"><span>ฟาวล์บุคคลออก</span><strong>ครบ 5 ครั้งออก</strong></div>
+            <div class="vs-row"><span>โทษฟาวล์ทีม</span><strong>ครบ 4 ในควอเตอร์</strong></div>
+            <div class="vs-row"><span>ฟาวล์ Unsportsmanlike</span><strong>แทนด้วย Disruptive/Flagrant</strong></div>
+          </article>
+
+          <div class="vs-center" aria-hidden="true">VS</div>
+
+          <article class="vs-col is-3 reveal tilt">
+            <div class="vs-col-head">
+              <h3>3x3</h3>
+              <span class="vs-pill">HALF COURT</span>
+            </div>
+            <div class="vs-row"><span>ขนาดสนาม</span><strong>15 × 11 ม. (1 ห่วง)</strong></div>
+            <div class="vs-row"><span>ผู้เล่นในสนาม / ทีม</span><strong>3 คน / สำรอง 1 (ไม่มีโค้ชข้างสนาม)</strong></div>
+            <div class="vs-row"><span>ลูกบอล</span><strong>ขนาดเบอร์ 6 / น้ำหนักเบอร์ 7</strong></div>
+            <div class="vs-row"><span>เวลาแข่ง</span><strong>10 นาที (ไม่มีควอเตอร์)</strong></div>
+            <div class="vs-row"><span>เงื่อนไขจบเกม</span><strong>ถึง 21 แต้มก่อน (OT ได้ 2 แต้ม)</strong></div>
+            <div class="vs-row"><span>แต้มยิง / ชู้ตโทษ</span><strong>1 และ 2 แต้ม / โทษ 1</strong></div>
+            <div class="vs-row"><span>ช็อตคล็อก</span><strong>12 วินาที</strong></div>
+            <div class="vs-row"><span>เวลานอก</span><strong>30 วิ (ทีมละ 1 ครั้ง)</strong></div>
+            <div class="vs-row"><span>ฟาวล์บุคคลออก</span><strong>ไม่ออก (Unsportsmanlike 2 ครั้งออก)</strong></div>
+            <div class="vs-row"><span>โทษฟาวล์ทีม</span><strong>7–9 (2 โทษ) / 10+ (2 โทษ+ครอง)</strong></div>
+            <div class="vs-row"><span>ฟาวล์ Unsportsmanlike</span><strong>ยังใช้ชื่อเดิม</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RULE CHANGES 2026 -->
+    <section class="section section-alt" id="changes-2026" data-section="changes-2026">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Effective 1 Oct 2026</span>
+          <h2 class="section-title">กติกาใหม่ 5x5 ปี 2026 <span class="new-badge">NEW</span></h2>
+          <p class="section-desc">เริ่มใช้ตั้งแต่ <strong>1 ตุลาคม 2026</strong> แยกประเภทฟาวล์และเกณฑ์ตัดสิทธิ์ให้ยุติธรรมยิ่งขึ้น</p>
+        </div>
+
+        <div class="changes-grid">
+          <article class="card change-card reveal tilt">
+            <h3>1. ยกเลิก Unsportsmanlike ใน 5x5 <span class="new-badge">NEW</span></h3>
+            <div class="before-after">
+              <div class="ba-box ba-old"><span class="ba-tag">เดิม</span>Unsportsmanlike foul รวมทั้งฟาวล์ตัดจังหวะและฟาวล์รุนแรงไว้ด้วยกัน</div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-new"><span class="ba-tag">ใหม่</span>แยกเป็น <strong>Disruptive foul</strong> และ <strong>Flagrant foul</strong></div>
+            </div>
+            <p style="font-size:0.9rem;color:var(--muted);">
+              <strong>Disruptive:</strong> ฟาวล์ไม่รุนแรงแต่ตัดจังหวะเกม เช่น หยุดเกมสวนกลับ, ฟาวล์โดยไม่เล่นบอลเพื่อหยุดนาฬิกาท้ายควอเตอร์ หรือฟาวล์ด้านหลัง/ข้างตอนทางโล่งสู่ห่วง<br>
+              <strong>Flagrant:</strong> ฟาวล์รุนแรง อันตราย หรือไม่ใช่การเล่นบาสที่ถูกต้อง<br>
+              <strong>โทษทั้งสองแบบ:</strong> ชู้ตโทษ (คนไม่ได้ชู้ตได้ <strong>2 ครั้ง</strong>) แล้วได้ส่งบอลในแดนหน้า
+            </p>
+          </article>
+
+          <article class="card change-card reveal tilt">
+            <h3>2. Technical foul แบ่ง 2 ประเภท <span class="new-badge">NEW</span></h3>
+            <div class="before-after">
+              <div class="ba-box ba-old"><span class="ba-tag">เดิม</span>Technical foul นับรวมแบบเดียวและมีผลต่อการตัดสิทธิ์ทั้งหมด</div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-new"><span class="ba-tag">ใหม่</span>แบ่ง <strong>ประเภท 1 (พฤติกรรม)</strong> และ <strong>ประเภท 2 (ถ่วงเวลา/โหนห่วง)</strong></div>
+            </div>
+            <p style="font-size:0.9rem;color:var(--muted);">
+              <strong>ประเภท 1 (ด้านพฤติกรรม):</strong> ไม่ให้เกียรติกรรมการ ยั่วยุ แกล้งโดนฟาวล์<br>
+              <strong>ประเภท 2:</strong> ถ่วงเวลา โหนห่วง<br>
+              <strong>โทษ:</strong> คู่แข่งชู้ตโทษ <strong>1 ครั้ง</strong> ทั้งสองประเภท
+            </p>
+          </article>
+
+          <article class="card change-card reveal tilt">
+            <h3>3. เกณฑ์การถูกตัดสิทธิ์ (Disqualification) <span class="new-badge">NEW</span></h3>
+            <div class="before-after">
+              <div class="ba-box ba-old"><span class="ba-tag">เดิม</span>Technical 2 ครั้ง, Unsportsmanlike 2 ครั้ง หรืออย่างละ 1 ครั้ง</div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-new"><span class="ba-tag">ใหม่</span>ถูกตัดสิทธิ์เมื่อได้ <strong>Flagrant 2 ครั้ง</strong>, <strong>Tech ประเภท 1 สองครั้ง</strong> หรือ <strong>อย่างละ 1 ครั้ง</strong></div>
+            </div>
+            <p style="font-size:0.9rem;color:var(--muted);">Disruptive foul และ Technical ประเภท 2 ไม่นำไปนับเพื่อตัดสิทธิ์ออกจากเกม</p>
+          </article>
+
+          <article class="card change-card reveal tilt">
+            <h3>4. นิยามจังหวะชู้ต (Act of Shooting) <span class="new-badge">NEW</span></h3>
+            <div class="before-after">
+              <div class="ba-box ba-old"><span class="ba-tag">เดิม</span>นิยามยังไม่ละเอียดพอ เปิดช่องให้สร้างจังหวะเรียกฟาวล์ตอนชู้ต</div>
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-box ba-new"><span class="ba-tag">ใหม่</span><strong>ปรับนิยามจังหวะชู้ตให้ชัดขึ้น</strong> เพื่อความสม่ำเสมอของคำตัดสิน</div>
+            </div>
+            <ul style="padding-left:18px;margin:0">
+              <li><strong>กระโดดยิง:</strong> เริ่มเมื่อยกไหล่และบอลขึ้นหาห่วง</li>
+              <li><strong>บุกเข้าห่วง:</strong> เริ่มเมื่อรวบบอลได้</li>
+              <li><strong>จบ:</strong> เมื่อบอลหลุดมือ (ถ้าลอยตัว ต้องลงพื้นทั้งสองเท้า)</li>
+              <li>ต้องอยู่แดนหน้า ยกเว้นจังหวะสุดท้ายก่อนหมดเวลาแข่งหรือช็อตคล็อก</li>
+              <li>จำนวนก้าวไม่เกี่ยวกับการเป็นจังหวะชู้ต</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card severity-card reveal">
+          <h3>แถบระดับความรุนแรงของฟาวล์ (5x5 ฉบับ ต.ค. 2026)</h3>
+
+          <div class="sev-group">
+            <h4 class="sev-group-title">กลุ่มฟาวล์ปะทะ (Disruptive → Flagrant)</h4>
+            <div class="severity-bar contact" role="img" aria-label="แถบระดับความรุนแรงฟาวล์ปะทะจาก Disruptive foul ไป Flagrant foul"></div>
+            <div class="severity-grid">
+              <div class="sev-item" style="--c:#FFC83D;">
+                <strong>Disruptive foul</strong>
+                ตัดจังหวะเกม ไม่รุนแรง • ชู้ตโทษ 2 ครั้ง กรณีคนถูกฟาวล์ไม่ได้ชู้ต + ส่งแดนหน้า
+                <br><span class="sev-dq no">ไม่นับตัดสิทธิ์</span>
+              </div>
+              <div class="sev-item" style="--c:#E53935;">
+                <strong>Flagrant foul</strong>
+                รุนแรง อันตราย ผิดหลักการเล่น • ชู้ตโทษ 2 ครั้ง กรณีคนถูกฟาวล์ไม่ได้ชู้ต + ส่งแดนหน้า
+                <br><span class="sev-dq yes">นับตัดสิทธิ์ (ครบ 2 หรือรวมกับ Tech ประเภท 1 อย่างละ 1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sev-group">
+            <h4 class="sev-group-title">กลุ่ม Technical foul (ประเภท 2 → ประเภท 1)</h4>
+            <div class="severity-bar tech" role="img" aria-label="แถบระดับความรุนแรง Technical foul จากประเภท 2 ไปประเภท 1"></div>
+            <div class="severity-grid">
+              <div class="sev-item" style="--c:#14C8B4;">
+                <strong>Technical ประเภท 2</strong>
+                ถ่วงเวลา โหนห่วง • คู่แข่งชู้ตโทษ 1 ครั้ง
+                <br><span class="sev-dq no">ไม่นับตัดสิทธิ์</span>
+              </div>
+              <div class="sev-item" style="--c:#F26B21;">
+                <strong>Technical ประเภท 1</strong>
+                พฤติกรรม ยั่วยุ ไม่ให้เกียรติกรรมการ • คู่แข่งชู้ตโทษ 1 ครั้ง
+                <br><span class="sev-dq yes">นับตัดสิทธิ์ (ครบ 2 หรือรวมกับ Flagrant อย่างละ 1)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COURT & EQUIPMENT -->
+    <section class="section" id="court" data-section="court">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Court &amp; Equipment</span>
+          <h2 class="section-title">สนามและอุปกรณ์ตามสัดส่วนจริง</h2>
+          <p class="section-desc">สลับดูสนาม 5x5 หรือ 3x3 แล้วแตะโซนบนสนามเพื่อดูคำอธิบายและระยะสำคัญ</p>
+        </div>
+
+        <div class="seg-tabs" role="tablist" aria-label="สลับผังสนาม">
+          <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-mode="5x5" id="tabCourt5">สนาม 5x5<span class="dim"> (28 × 15 ม.)</span></button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-mode="3x3" id="tabCourt3">สนาม 3x3<span class="dim"> (15 × 11 ม.)</span></button>
+        </div>
+
+        <div class="court-layout">
+          <div class="court-stage reveal">
+            <!-- 5x5 Proportional Court: 28m x 15m (scale 1m = 20px => 560 x 300, margins for crisp 360px labels) -->
+            <svg id="svgCourt5" class="court-svg" viewBox="0 -38 560 376" role="group" aria-label="ผังสนามบาสเกตบอล 5x5 ตามสัดส่วน 28 x 15 เมตร">
+              <rect x="0" y="0" width="560" height="300" fill="#D99B58"/>
+              <!-- Out of 3pt / main floor -->
+              <rect class="court-zone" data-zone="floor5" x="0" y="0" width="560" height="300" fill="#D99B58" stroke="#FFFFFF" stroke-width="3"/>
+              <!-- 3pt zones -->
+              <path class="court-zone" data-zone="arc5" d="M0 18 H59.8 A135 135 0 0 1 59.8 282 H0 Z" fill="#C78440" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path class="court-zone" data-zone="arc5" d="M560 18 H500.2 A135 135 0 0 0 500.2 282 H560 Z" fill="#C78440" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Key (4.90m wide = 98px, 5.80m long = 116px) -->
+              <rect class="court-zone" data-zone="key5" x="0" y="101" width="116" height="98" fill="#18254A" stroke="#FFFFFF" stroke-width="2.5"/>
+              <rect class="court-zone" data-zone="key5" x="444" y="101" width="116" height="98" fill="#18254A" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Free-throw semicircles (r = 1.80m = 36px) -->
+              <path class="court-zone" data-zone="ft5" d="M116 114 A36 36 0 0 1 116 186 Z" fill="rgba(242,107,33,0.45)" stroke="#FFFFFF" stroke-width="2.2"/>
+              <path class="court-zone" data-zone="ft5" d="M444 114 A36 36 0 0 0 444 186 Z" fill="rgba(242,107,33,0.45)" stroke="#FFFFFF" stroke-width="2.2"/>
+              <!-- No-charge semicircles (r = 1.30m = 26px) -->
+              <path class="court-zone" data-zone="nc5" d="M24 124 H31.5 A26 26 0 0 1 31.5 176 H24" fill="rgba(255,200,61,0.35)" stroke="#FFFFFF" stroke-width="2"/>
+              <path class="court-zone" data-zone="nc5" d="M536 124 H528.5 A26 26 0 0 0 528.5 176 H536" fill="rgba(255,200,61,0.35)" stroke="#FFFFFF" stroke-width="2"/>
+              <!-- Half court line & center circle (r=1.80m=36px) -->
+              <line x1="280" y1="0" x2="280" y2="300" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle class="court-zone" data-zone="center5" cx="280" cy="150" r="36" fill="#F26B21" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Backboards & rims -->
+              <line x1="24" y1="132" x2="24" y2="168" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="31.5" cy="150" r="5" fill="#F26B21" stroke="#FFFFFF" stroke-width="1.5"/>
+              <line x1="536" y1="132" x2="536" y2="168" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="528.5" cy="150" r="5" fill="#F26B21" stroke="#FFFFFF" stroke-width="1.5"/>
+              <!-- Crisp readable callout labels (clear of rims and lines on 360px) -->
+              <g pointer-events="none">
+                <!-- 0.90m corner gap callout in top margin -->
+                <path d="M12 -2 V18 M7 -2 H17 M7 18 H17" stroke="#FFC83D" stroke-width="2" fill="none"/>
+                <rect x="2" y="-34" width="84" height="28" rx="8" fill="#18254A" stroke="#FFC83D" stroke-width="1.5"/>
+                <text x="44" y="-14" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">0.90 ม.</text>
+
+                <!-- 6.75m 3pt radius label with leader line to arc -->
+                <line x1="186" y1="-6" x2="146" y2="70" stroke="#FFC83D" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="148" y="-34" width="86" height="28" rx="8" fill="#18254A" stroke="#FFC83D" stroke-width="1.5"/>
+                <text x="191" y="-14" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">6.75 ม.</text>
+
+                <!-- 4.90x5.80m key label in bottom margin -->
+                <line x1="68" y1="199" x2="68" y2="306" stroke="#FFC83D" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="2" y="306" width="136" height="28" rx="8" fill="#18254A" stroke="#FFC83D" stroke-width="1.5"/>
+                <text x="70" y="326" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">4.90×5.80 ม.</text>
+
+                <!-- 1.80m center circle radius label in bottom margin -->
+                <line x1="280" y1="186" x2="280" y2="306" stroke="#FFC83D" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="234" y="306" width="92" height="28" rx="8" fill="#18254A" stroke="#FFC83D" stroke-width="1.5"/>
+                <text x="280" y="326" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">r 1.80 ม.</text>
+              </g>
+            </svg>
+
+            <ul class="court-legend"><li>สนาม 28 × 15 ม.</li><li>เส้น 3 แต้ม รัศมี 6.75 ม. มุมห่างเส้นข้าง 0.90 ม.</li><li>เขตใต้แป้น 4.90 × 5.80 ม.</li><li>วงกลมกลาง รัศมี 1.80 ม.</li></ul>
+
+            <!-- 3x3 Proportional Court: 15m x 11m (scale 1m = 30px => 450 x 330, margins for crisp 360px labels) -->
+            <svg id="svgCourt3" class="court-svg" viewBox="0 -38 450 412" role="group" aria-label="ผังสนามบาสเกตบอล 3x3 ตามสัดส่วน 15 x 11 เมตร" style="display:none;">
+              <rect class="court-zone" data-zone="floor3" x="0" y="0" width="450" height="330" fill="#0F2A36" stroke="#14C8B4" stroke-width="4"/>
+              <path class="court-zone" data-zone="arc3" d="M27 0 V89.7 A202.5 202.5 0 0 0 423 89.7 V0 Z" fill="#164652" stroke="#14C8B4" stroke-width="3"/>
+              <rect class="court-zone" data-zone="key3" x="151.5" y="0" width="147" height="174" fill="#14C8B4" fill-opacity="0.28" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path class="court-zone" data-zone="ft3" d="M171 174 A54 54 0 0 0 279 174 Z" fill="rgba(255,200,61,0.3)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- No-charge semicircle -->
+              <path class="court-zone" data-zone="nc3" d="M186 36 V47.25 A39 39 0 0 0 264 47.25 V36" fill="rgba(242,107,33,0.4)" stroke="#FFFFFF" stroke-width="2"/>
+              <!-- Backboard & rim -->
+              <line x1="198" y1="36" x2="252" y2="36" stroke="#FFFFFF" stroke-width="4"/>
+              <circle cx="225" cy="47.25" r="7" fill="#FFC83D" stroke="#0B1226" stroke-width="2"/>
+              <circle class="court-zone" data-zone="check3" cx="225" cy="288" r="29" fill="#FFC83D" stroke="#0B1226" stroke-width="2.5"/>
+              <g pointer-events="none">
+                <text x="225" y="294" text-anchor="middle" fill="#0B1226" font-family="Kanit, sans-serif" font-size="15.5" font-weight="800">CHECK</text>
+                <text x="225" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">เขตในเส้น</text>
+                <text x="225" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="18" font-weight="700">(1 แต้ม)</text>
+
+                <!-- 0.90m corner gap callout in top margin -->
+                <path d="M0 -4 H27 M0 -9 V1 M27 -9 V1" stroke="#14C8B4" stroke-width="2" fill="none"/>
+                <rect x="2" y="-34" width="84" height="26" rx="8" fill="#0F2A36" stroke="#14C8B4" stroke-width="1.5"/>
+                <text x="44" y="-15" text-anchor="middle" fill="#FFFFFF" font-family="Kanit, sans-serif" font-size="17" font-weight="700">0.90 ม.</text>
+
+                <!-- Outer 2pt label in bottom margin -->
+                <rect x="64" y="339" width="322" height="30" rx="10" fill="#0F2A36" stroke="#14C8B4" stroke-width="1.5"/>
+                <text x="225" y="360" text-anchor="middle" fill="#36ECD8" font-family="Kanit, sans-serif" font-size="18" font-weight="700">นอกเส้นโค้ง 6.75 ม. (2 แต้ม)</text>
+              </g>
+            </svg>
+            <ul class="court-legend"><li>สนาม 15 × 11 ม.</li><li>ในเส้นโค้ง 1 แต้ม นอกเส้น 6.75 ม. ได้ 2 แต้ม</li><li>มุมห่างเส้นข้าง 0.90 ม.</li><li>วงกลมเหลือง = จุดเช็กบอล (CHECK)</li></ul>
+          </div>
+
+          <aside class="card court-panel reveal" aria-live="polite">
+            <span class="court-dim" id="courtDimLabel">5x5 • 28 × 15 ม.</span>
+            <h3 id="courtZoneTitle">แตะโซนบนสนามเพื่อสำรวจ</h3>
+            <p id="courtZoneDesc" style="color:var(--muted);">เลือกพื้นที่สีต่าง ๆ บนผังสนาม เช่น เส้นโค้ง 6.75 ม. เขตใต้แป้น 4.90 ม. เส้นชู้ตโทษ 5.80 ม. หรือวงกลมกลาง เพื่อดูรายละเอียดตามกติกา FIBA</p>
+          </aside>
+        </div>
+
+        <div class="equip-grid reveal">
+          <div class="equip-chip"><strong>ความสูงห่วง</strong>3.05 เมตร (ทั้ง 5x5 และ 3x3)</div>
+          <div class="equip-chip"><strong>ลูกบอล 5x5 ชาย</strong>เบอร์ 7</div>
+          <div class="equip-chip"><strong>ลูกบอล 5x5 หญิง</strong>เบอร์ 6</div>
+          <div class="equip-chip"><strong>ลูกบอล 3x3</strong>ขนาดเบอร์ 6 แต่น้ำหนักเบอร์ 7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. POSITIONS & SKILLS -->
+    <section class="section section-alt" id="positions" data-section="positions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Positions &amp; Skills</span>
+          <h2 class="section-title">ตำแหน่งบนสนามและทักษะพื้นฐาน</h2>
+          <p class="section-desc">แตะจุดตำแหน่ง 5 จุดบนครึ่งสนามเพื่อดูหน้าที่ของแต่ละตำแหน่งใน 5x5</p>
+        </div>
+
+        <div class="pos-layout">
+          <div class="court-stage reveal">
+            <svg class="court-svg" viewBox="0 0 420 310" role="group" aria-label="แผนผังครึ่งสนามแสดง 5 ตำแหน่ง PG SG SF PF C">
+              <rect x="0" y="0" width="420" height="310" fill="#132244" rx="12"/>
+              <path d="M26 0 V84 A186 186 0 0 0 394 84 V0" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+              <rect x="142" y="0" width="136" height="162" fill="rgba(242,107,33,0.18)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+              <path d="M160 162 A50 50 0 0 0 260 162" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+              <line x1="184" y1="30" x2="236" y2="30" stroke="#fff" stroke-width="3"/>
+              <circle cx="210" cy="40" r="6" fill="#F26B21"/>
+
+              <g class="pos-dot active" data-pos="PG" tabindex="0" role="button" aria-label="PG พอยต์การ์ด">
+                <circle class="bg" cx="210" cy="252" r="26" fill="#F26B21" stroke="#fff" stroke-width="2.5"/>
+                <text x="210" y="257" text-anchor="middle" fill="#0B1226" font-family="Kanit" font-weight="800" font-size="14">PG</text>
+              </g>
+              <g class="pos-dot" data-pos="SG" tabindex="0" role="button" aria-label="SG ชู้ตติ้งการ์ด">
+                <circle class="bg" cx="352" cy="186" r="26" fill="#F26B21" stroke="#fff" stroke-width="2.5"/>
+                <text x="352" y="191" text-anchor="middle" fill="#0B1226" font-family="Kanit" font-weight="800" font-size="14">SG</text>
+              </g>
+              <g class="pos-dot" data-pos="SF" tabindex="0" role="button" aria-label="SF สมอลล์ฟอร์เวิร์ด">
+                <circle class="bg" cx="68" cy="186" r="26" fill="#F26B21" stroke="#fff" stroke-width="2.5"/>
+                <text x="68" y="191" text-anchor="middle" fill="#0B1226" font-family="Kanit" font-weight="800" font-size="14">SF</text>
+              </g>
+              <g class="pos-dot" data-pos="PF" tabindex="0" role="button" aria-label="PF เพาเวอร์ฟอร์เวิร์ด">
+                <circle class="bg" cx="104" cy="96" r="26" fill="#F26B21" stroke="#fff" stroke-width="2.5"/>
+                <text x="104" y="101" text-anchor="middle" fill="#0B1226" font-family="Kanit" font-weight="800" font-size="14">PF</text>
+              </g>
+              <g class="pos-dot" data-pos="C" tabindex="0" role="button" aria-label="C เซ็นเตอร์">
+                <circle class="bg" cx="272" cy="72" r="26" fill="#F26B21" stroke="#fff" stroke-width="2.5"/>
+                <text x="272" y="77" text-anchor="middle" fill="#0B1226" font-family="Kanit" font-weight="800" font-size="14">C</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="reveal">
+            <article class="card" aria-live="polite">
+              <span class="eyebrow" id="posCode">PG • Point Guard</span>
+              <h3 id="posTitle" style="font-size:1.45rem;margin-bottom:8px;">คุมเกมและจ่ายบอล</h3>
+              <p id="posDesc" style="color:var(--muted);">ผู้ถือบอลหลักของทีม อ่านแผนตั้งรับ เรียกเพลย์ และจ่ายบอลสร้างโอกาสให้เพื่อนร่วมทีมทำแต้ม</p>
+            </article>
+            <noscript><ul><li><strong>PG • Point Guard</strong>: คุมเกมและจ่ายบอล ผู้ถือบอลหลักของทีม อ่านแผนตั้งรับ เรียกเพลย์ และจ่ายบอลสร้างโอกาสให้เพื่อนร่วมทีมทำแต้ม</li><li><strong>SG • Shooting Guard</strong>: ยิงวงนอกและสกอร์ โดดเด่นด้านการยิงระยะไกล 3 แต้ม เคลื่อนที่หาช่องว่างรับบอลยิง และช่วยกดดันวงนอกในเกมรับ</li><li><strong>SF • Small Forward</strong>: เล่นรอบด้าน (All-rounder) ทำได้ทั้งทะลวงเข้าใน ยิงระยะกลาง-ไกล รีบาวด์ และประกบตัวเก่งของคู่แข่งได้หลากหลายตำแหน่ง</li><li><strong>PF • Power Forward</strong>: รีบาวด์และเล่นใกล้ห่วง แข็งแกร่งในพื้นที่ใกล้แป้น ช่วยสกรีน เก็บรีบาวด์ และทำแต้มทั้งใต้ห่วงและระยะกลาง</li><li><strong>C • Center</strong>: ป้องกันใต้ห่วงและบล็อก ปราการหลักใกล้ห่วง เน้นคุมรีบาวด์ บล็อกลูกชู้ต และป้องกันพื้นที่ใต้แป้นไม่ให้คู่แข่งเข้าทำแต้มง่าย</li></ul></noscript>
+            <div class="pos-note-3x3">
+              <strong>แล้วใน 3x3 ล่ะ?</strong> — กติกาและสไตล์การเล่น 3x3 <strong>ไม่แบ่งตำแหน่งตายตัว</strong> ทุกคนต้องทั้งเลี้ยง ยิง ตั้งรับ และช่วยรีบาวด์สลับกันตลอดเกม
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="card skill-card tilt"><h4>เลี้ยงบอล (Dribbling)</h4><p>ควบคุมลูกบอลด้วยปลายนิ้วและเปลี่ยนทิศทางโดยไม่มองพื้นตลอดเวลา</p></div>
+          <div class="card skill-card tilt"><h4>ส่งบอล (Passing)</h4><p>ฝึกให้แม่นทั้ง 3 แบบ: ระดับอก, กระดอนพื้น และเหนือศีรษะ</p></div>
+          <div class="card skill-card tilt"><h4>ชู้ต (Shooting)</h4><p>จัดสมดุลเท้า ศอก และข้อมือเพื่อปล่อยบอลเป็นวิถีโค้งสม่ำเสมอ</p></div>
+          <div class="card skill-card tilt"><h4>เลย์อัป (Layup)</h4><p>เข้าทำแต้มระยะใกล้ใต้ห่วงโดยใช้จังหวะ 2 ก้าวแล้วเช็ดแป้น</p></div>
+          <div class="card skill-card tilt"><h4>รีบาวด์ (Rebound)</h4><p>กันคู่แข่งออก (Box out) และกระโดดคว้าบอลที่พลาดจากห่วง</p></div>
+          <div class="card skill-card tilt"><h4>ตั้งรับ (Defense)</h4><p>ยืนย่อเข่า สไลด์เท้ากั้นเส้นทางไปห่วงโดยไม่ใช้มือดึงหรือชน</p></div>
+          <div class="card skill-card tilt"><h4>Pick and Roll</h4><p>ยืนบังตัวประกบให้เพื่อน (Screen) แล้วหมุนม้วนเข้าหาห่วงรับบอล</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SIGNALS & GLOSSARY -->
+    <section class="section" id="signals" data-section="signals">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Signals &amp; Glossary</span>
+          <h2 class="section-title">สัญญาณมือกรรมการและคำศัพท์</h2>
+          <p class="section-desc">ดูท่าทางหลักที่กรรมการใช้เป่าบนสนาม และค้นหาคำศัพท์บาสยอดฮิตได้ทันที</p>
+        </div>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ref" viewBox="0 0 64 64"><circle cx="32" cy="17" r="7" fill="currentColor" stroke="none"/><path d="M24 27h16l-2 21H26z" fill="currentColor" fill-opacity=".22" stroke-width="2"/><path d="M28 49v12M36 49v12" stroke-width="4"/></symbol></svg>
+        <div class="signals-grid reveal">
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29L16 39l12-2M39 29l9 10-12-6"/><circle cx="29" cy="37" r="3" fill="currentColor"/><circle cx="35" cy="33" r="3" fill="currentColor"/><path d="M51 27a10 10 0 010 18M56 44l-5 1 1-5M13 45a10 10 0 010-18M8 28l5-1-1 5" stroke-width="2.5"/></svg>
+            </div>
+            <h4>Traveling</h4>
+            <p>หมุนกำปั้นรอบกัน</p>
+          </article>
+
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29l-7 10h-5M39 29l7 10h5"/><path d="M6 39h10M48 39h10" stroke-width="6"/><path d="M10 32V20M6 24l4-4 4 4M54 46v12M50 54l4 4 4-4" stroke-width="2.5"/></svg>
+            </div>
+            <h4>Double dribble</h4>
+            <p>ฝ่ามือตบขึ้นลงสลับกัน</p>
+          </article>
+
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29L14 18M39 29l11-11"/><path d="M14 18l-8-5M14 18V8M14 18l6-9M50 18l8-5M50 18V8M50 18l-6-9" stroke-width="3"/><path d="M6 38V26M3 29l3-3 3 3M58 38V26M55 29l3-3 3 3" stroke-width="2.5"/></svg>
+            </div>
+            <h4>3 แต้ม</h4>
+            <p>ชู 3 นิ้วแขนเดียว = กำลังชู้ต, สองแขน = ลง</p>
+          </article>
+
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29l-7 17M39 29l9-17"/><circle cx="48" cy="10" r="5.5" fill="currentColor"/><path d="M59 30V12M55 16l4-4 4 4" stroke-width="2.5"/></svg>
+            </div>
+            <h4>ฟาวล์</h4>
+            <p>ชูกำปั้นข้างเดียวขึ้นเหนือศีรษะ</p>
+          </article>
+
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29l-12 10 9-9M39 29l12 12-18 5"/><path d="M21 31h23" stroke-width="6"/><path d="M32 46V36" stroke-width="3.5"/><path d="M57 36V22M54 25l3-3 3 3" stroke-width="2.5"/></svg>
+            </div>
+            <h4>เวลานอก</h4>
+            <p>ทำตัว T โดยชูนิ้วชี้ตั้งชนฝ่ามือ</p>
+          </article>
+
+          <article class="card signal-card tilt">
+            <div class="signal-svg-wrap" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><use href="#ref"/><path d="M25 29l-13 9 8-8M39 29l13 13-15 2"/><rect x="20" y="28" width="24" height="7" rx="3" fill="currentColor" stroke-width="1"/><rect x="28" y="37" width="8" height="15" rx="3" fill="currentColor" stroke-width="1"/><path d="M58 36V22M55 25l3-3 3 3" stroke-width="2.5"/></svg>
+            </div>
+            <h4>Technical</h4>
+            <p>ทำตัว T ด้วยฝ่ามือทั้งสองข้าง</p>
+          </article>
+        </div>
+
+        <p style="margin-bottom:var(--s4);font-size:0.94rem;">
+          ดูภาพสัญญาณมือทางการทั้งหมด (รวมสัญญาณฟาวล์แบบใหม่ปี 2026) ได้ใน <strong>Appendix A</strong> ของกติกา FIBA 5x5:
+          <a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);font-weight:700;">เปิดเอกสาร Appendix A (PDF) ↗</a>
+        </p>
+
+        <h3 style="font-size:1.45rem;margin-bottom:12px;">ค้นหาคำศัพท์บาสเกตบอล (13 คำ)</h3>
+        <div class="search-bar">
+          <input type="search" id="glossSearch" class="search-input" placeholder="พิมพ์คำศัพท์ เช่น Assist, Screen, Clear..." aria-label="ค้นหาคำศัพท์บาสเกตบอล">
+          <button type="button" id="glossClear" class="btn btn-outline" style="padding:10px 18px;">ล้าง</button>
+        </div>
+        <div class="glossary-grid" id="glossGrid" aria-live="polite"><article class="card gloss-card"><h4>Assist</h4><p>การส่งบอลให้เพื่อนทำแต้มได้สำเร็จโดยตรง</p></article><article class="card gloss-card"><h4>Rebound</h4><p>การเก็บลูกบอลที่เด้งพลาดออกจากห่วงหรือแป้น (มีทั้งรีบาวด์รุกและรับ)</p></article><article class="card gloss-card"><h4>Block</h4><p>การปัดลูกชู้ตของฝ่ายรุกไม่ให้พุ่งสู่ห่วงอย่างถูกต้องตามกติกา</p></article><article class="card gloss-card"><h4>Steal</h4><p>การแย่งหรือตัดลูกบอลจากการครอบครองของฝ่ายรุกได้สำเร็จ</p></article><article class="card gloss-card"><h4>Turnover</h4><p>การเสียการครองบอลให้คู่แข่งจากความผิดพลาด เช่น ส่งเสียหรือผิดระเบียบ</p></article><article class="card gloss-card"><h4>Fast break</h4><p>เกมสวนกลับเร็วเพื่อทำแต้มก่อนที่ฝ่ายรับจะกลับมายืนตั้งแนวป้องกันทัน</p></article><article class="card gloss-card"><h4>Screen</h4><p>การยืนกั้นตัวประกบให้เพื่อนร่วมทีมมีพื้นที่ว่างสำหรับเลี้ยงหรือยิง</p></article><article class="card gloss-card"><h4>Pick and roll</h4><p>การยืนบัง (Screen) แล้วหมุนตัววิ่งเข้าหาห่วงเพื่อรับบอลทำแต้ม</p></article><article class="card gloss-card"><h4>And-one</h4><p>ชู้ตลงห่วงพร้อมถูกฟาวล์ ทำให้ได้แต้มลูกนั้นและได้ชู้ตโทษเพิ่มอีก 1 ครั้ง</p></article><article class="card gloss-card"><h4>Buzzer beater</h4><p>ลูกยิงที่ปล่อยออกจากมือก่อนหมดเวลาและลงห่วงพอดีหลังเสียงออดดัง</p></article><article class="card gloss-card"><h4>Check ball</h4><p>ใน 3x3 หลังบอลตายผู้เล่นจะแลกบอลกันนอกเส้นโค้งด้านบนเพื่อเริ่มเล่นต่อ</p></article><article class="card gloss-card"><h4>Clear</h4><p>ใน 3x3 การเลี้ยงหรือส่งบอลออกนอกเส้นโค้ง 6.75 ม. หลังเสียแต้มหรือฝ่ายรับแย่งบอลได้</p></article><article class="card gloss-card"><h4>Sudden death</h4><p>รูปแบบตัดสินช่วงต่อเวลาที่ทำแต้มถึงเป้าก่อนชนะทันที เช่น 3x3 OT ใครได้ 2 แต้มก่อนชนะ</p></article></div>
+      </div>
+    </section>
+
+    <!-- 10. COMPETITIONS -->
+    <section class="section section-alt" id="competitions" data-section="competitions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Major Tournaments</span>
+          <h2 class="section-title">การแข่งขันสำคัญระดับโลก</h2>
+          <p class="section-desc">เวทีใหญ่ของทั้งรูปแบบ 5x5 และ 3x3 ภายใต้กติกา FIBA และโอลิมปิก</p>
+        </div>
+
+        <div class="comp-split">
+          <article class="card comp-group reveal tilt">
+            <h3 style="font-size:1.45rem;">รายการ 5x5</h3>
+            <ul class="comp-list">
+              <li class="comp-item"><span class="comp-num">1</span>โอลิมปิก (Olympic Games)</li>
+              <li class="comp-item"><span class="comp-num">2</span>FIBA Basketball World Cup</li>
+              <li class="comp-item"><span class="comp-num">3</span>FIBA Women's Basketball World Cup</li>
+              <li class="comp-item"><span class="comp-num">4</span>FIBA Asia Cup</li>
+            </ul>
+          </article>
+
+          <article class="card comp-group is-3 reveal tilt">
+            <h3 style="font-size:1.45rem;">รายการ 3x3</h3>
+            <ul class="comp-list">
+              <li class="comp-item"><span class="comp-num">1</span>โอลิมปิก (Olympic Games)</li>
+              <li class="comp-item"><span class="comp-num">2</span>FIBA 3x3 World Cup</li>
+              <li class="comp-item"><span class="comp-num">3</span>FIBA 3x3 World Tour</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QUIZ -->
+    <section class="section" id="quiz" data-section="quiz">
+      <div class="container">
+        <div class="section-head reveal" style="margin-inline:auto;text-align:center;">
+          <span class="eyebrow">Quiz Arena</span>
+          <h2 class="section-title">ควิซท้าความแม่นกติกา</h2>
+          <p class="section-desc">เลือกโหมด 5x5 หรือ 3x3 โหมดละ 10 ข้อ สุ่มทั้งข้อและตัวเลือกทุกครั้ง ได้ 8 คะแนนขึ้นไปมีพลุกระดาษฉลอง!</p>
+        </div>
+
+        <div class="card quiz-shell reveal" id="quizCard">
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-orange" id="quizStart5">เริ่มควิซ 5x5 (10 ข้อ)</button>
+            <button type="button" class="btn btn-turq" id="quizStart3">เริ่มควิซ 3x3 (10 ข้อ)</button>
+          </div>
+          <div id="quizArea">
+            <p style="text-align:center;color:var(--muted);padding:24px 0;">กดเลือกโหมดด้านบนเพื่อเริ่มทดสอบความรู้กติกา FIBA ได้เลย</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. LIVE LED SCOREBOARD -->
+    <section class="section section-alt" id="scoreboard" data-section="scoreboard">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Live Scoreboard</span>
+          <h2 class="section-title">กระดานคะแนนใช้งานจริง</h2>
+          <p class="section-desc">นาฬิกาคำนวณจากเวลาจริงด้วย <code>performance.now()</code> ไม่เพี้ยน พร้อมเสียงออด Web Audio และแจ้งโทษฟาวล์ทีมอัตโนมัติ</p>
+        </div>
+
+        <div class="led-board reveal" id="ledBoard">
+          <div class="led-topbar">
+            <div class="seg-tabs" style="margin:0;background:#101830;border-color:#26345E;">
+              <button class="seg-tab active" data-mode="5x5" id="sbMode5" type="button">5x5</button>
+              <button class="seg-tab" data-mode="3x3" id="sbMode3" type="button">3x3</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="led-btn" id="sbMute" type="button" aria-pressed="false">🔊 เสียง: เปิด</button>
+              <button class="led-btn" id="sbBuzzer" type="button">กดออด</button>
+              <button class="led-btn" id="sbResetAll" type="button">รีเซ็ตเกม</button>
+            </div>
+          </div>
+
+          <div class="led-alert" id="ledAlert" role="status" aria-live="polite"></div>
+
+          <div class="led-grid">
+            <!-- TEAM A -->
+            <div class="led-team a">
+              <input class="led-name" id="nameA" type="text" value="TEAM A" aria-label="ชื่อทีม A" maxlength="16">
+              <div class="led-score" id="scoreA">0</div>
+              <div class="led-score-btns">
+                <button class="led-btn big" data-score="A:1" type="button">+1</button>
+                <button class="led-btn big" data-score="A:2" type="button">+2</button>
+                <button class="led-btn big" id="btnA3" data-score="A:3" type="button">+3</button>
+                <button class="led-btn" data-score="A:-1" type="button">-1</button>
+              </div>
+              <div class="dots-row" id="foulLabelA">ฟาวล์ทีม: <span id="foulDotsA"></span> <b id="foulNumA">0</b></div>
+              <div class="led-controls">
+                <button class="led-btn" data-foul="A:1" type="button">+ ฟาวล์</button>
+                <button class="led-btn" data-foul="A:-1" type="button">-1</button>
+              </div>
+              <div class="dots-row">เวลานอก: <span id="toDotsA"></span></div>
+              <div class="led-controls">
+                <button class="led-btn warn" data-to="A" type="button">ขอเวลานอก</button> <button class="led-btn" data-unto="A" type="button">ยกเลิกเวลานอก</button>
+              </div>
+            </div>
+
+            <!-- CLOCKS -->
+            <div class="led-center">
+              <span class="period-pill" id="periodLabel">Q1</span>
+              <div class="led-controls">
+                <button class="led-btn" id="periodPrev" type="button" aria-label="ช่วงก่อนหน้า">‹</button>
+                <button class="led-btn" id="periodNext" type="button" aria-label="ช่วงถัดไป">›</button>
+                <button class="led-btn" id="enterOT" type="button">OT</button>
+              </div>
+              <div class="game-clock" id="gameClock" aria-label="นาฬิกาการแข่งขัน">10:00</div>
+              <div class="led-controls">
+                <button class="led-btn big" id="clockToggle" type="button">▶ เริ่ม</button>
+                <button class="led-btn" id="clockReset" type="button">ตั้งเวลาใหม่</button>
+              </div>
+
+              <div class="shot-ring">
+                <svg viewBox="0 0 100 100" width="108" height="108" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="#1E2947" stroke-width="8"/>
+                  <circle id="shotArc" cx="50" cy="50" r="42" fill="none" stroke="#FFC83D" stroke-width="8" stroke-linecap="round"
+                    stroke-dasharray="263.89" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                </svg>
+                <div class="shot-val" id="shotVal">24</div>
+              </div>
+              <div class="led-controls" id="shotControls">
+                <button class="led-btn" id="btnShot24" type="button">24s</button>
+                <button class="led-btn" id="btnShot14" type="button">14s</button>
+                <button class="led-btn" id="btnShot12" type="button" style="display:none;">12s</button>
+              </div>
+
+              <div class="poss-arrow" id="possWrap">
+                <span>ลูกศรครองบอล:</span>
+                <button class="led-btn" id="possToggle" type="button"><b id="possSym">◀</b> สลับ</button>
+              </div>
+            </div>
+
+            <!-- TEAM B -->
+            <div class="led-team b">
+              <input class="led-name" id="nameB" type="text" value="TEAM B" aria-label="ชื่อทีม B" maxlength="16">
+              <div class="led-score" id="scoreB">0</div>
+              <div class="led-score-btns">
+                <button class="led-btn big-t" data-score="B:1" type="button">+1</button>
+                <button class="led-btn big-t" data-score="B:2" type="button">+2</button>
+                <button class="led-btn big-t" id="btnB3" data-score="B:3" type="button">+3</button>
+                <button class="led-btn" data-score="B:-1" type="button">-1</button>
+              </div>
+              <div class="dots-row" id="foulLabelB">ฟาวล์ทีม: <span id="foulDotsB"></span> <b id="foulNumB">0</b></div>
+              <div class="led-controls">
+                <button class="led-btn" data-foul="B:1" type="button">+ ฟาวล์</button>
+                <button class="led-btn" data-foul="B:-1" type="button">-1</button>
+              </div>
+              <div class="dots-row">เวลานอก: <span id="toDotsB"></span></div>
+              <div class="led-controls">
+                <button class="led-btn warn" data-to="B" type="button">ขอเวลานอก</button> <button class="led-btn" data-unto="B" type="button">ยกเลิกเวลานอก</button>
+              </div>
+            </div>
+          </div>
+          <p id="sbRuleNote" style="margin-top:14px;font-size:0.84rem;color:#A9B4D0;text-align:center;">
+            กติกา 5x5: ควอเตอร์ละ 10 นาที • ต่อเวลา 5 นาที • ช็อตคล็อก 24/14 วินาที • 2 นาทีสุดท้าย Q4 ใช้เวลานอกได้ไม่เกิน 2 ครั้ง
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. SOURCES & CREDITS -->
+    <section class="section" id="sources" data-section="sources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">References &amp; Credits</span>
+          <h2 class="section-title">แหล่งอ้างอิงและเครดิต</h2>
+          <p class="section-desc">เรียบเรียงด้วยคำของตัวเองโดยไม่ใช้โลโก้หรือภาพลิขสิทธิ์จากภายนอก</p>
+        </div>
+
+        <ul class="ref-list reveal">
+          <li class="ref-item"><div><strong>กติกา 5x5 (FIBA Official Rules 2026)</strong><br><a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf" target="_blank" rel="noopener noreferrer">assets.fiba.basketball/.../rules-2026-v1-1.pdf</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+          <li class="ref-item"><div><strong>สรุปการเปลี่ยนแปลงกติกาปี 2026</strong><br><a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-rule-changes-v1-1-en.pdf" target="_blank" rel="noopener noreferrer">assets.fiba.basketball/.../rule-changes-v1-1-en.pdf</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+          <li class="ref-item"><div><strong>กติกา 3x3 อย่างเป็นทางการ</strong><br><a href="https://www.fiba3x3.basketball/rules" target="_blank" rel="noopener noreferrer">www.fiba3x3.basketball/rules</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+          <li class="ref-item"><div><strong>ประวัติ FIBA (Quick Facts)</strong><br><a href="https://www.fiba.basketball/en/news/fcom-about-fiba-quick-facts" target="_blank" rel="noopener noreferrer">www.fiba.basketball/en/news/fcom-about-fiba-quick-facts</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+          <li class="ref-item"><div><strong>ประวัติ 3x3 สู่โอลิมปิก</strong><br><a href="https://www.olympics.com/ioc/news/3x3-basketball-path-from-streets-to-olympic-sensation" target="_blank" rel="noopener noreferrer">www.olympics.com/ioc/news/3x3-basketball-path-from-streets-to-olympic-sensation</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+          <li class="ref-item"><div><strong>บาสเกตบอลในโอลิมปิก (Olympedia)</strong><br><a href="https://www.olympedia.org/organizations/43" target="_blank" rel="noopener noreferrer">www.olympedia.org/organizations/43</a></div><span class="ref-date">เข้าถึง 25 ธ.ค. 2569</span></li>
+        </ul>
+
+        <div class="card reveal" style="margin-top:var(--s3);">
+          <h3 style="margin-bottom:6px;">เครดิตและลิขสิทธิ์</h3>
+          <p style="color:var(--muted);font-size:0.95rem;">
+            • ภาพประกอบ SVG ลูกบาส ผังสนาม ไอคอน และสัญญาณมือวาดด้วยโค้ด SVG/CSS สำหรับเว็บนี้ (สร้างด้วยความช่วยเหลือจาก AI โดยไม่ใช้โลโก้ FIBA/NBA หรือภาพนักกีฬาจริง)<br>
+            • ฟอนต์ภาษาไทยและตัวเลขจาก <strong>Google Fonts</strong> (Kanit, IBM Plex Sans Thai, Orbitron)<br>
+            • เสียงออด พลุกระดาษ และแอนิเมชันประมวลผลด้วย Web Audio API และ HTML5 Canvas ภายในเบราว์เซอร์
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <svg class="footer-court" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="600" y1="0" x2="600" y2="220" stroke="#FFC83D" stroke-width="3"/>
+      <circle cx="600" cy="110" r="80" fill="none" stroke="#FFC83D" stroke-width="3"/>
+      <rect x="40" y="20" width="1120" height="180" fill="none" stroke="#14C8B4" stroke-width="3"/>
+    </svg>
+    <div class="container footer-inner">
+      <strong>จัดทำโดย Thanaphon Khamsri</strong>
+      <p>HOOP HUB: 5x5 &amp; 3x3 — เว็บเพื่อการศึกษา ไม่ใช่เว็บทางการของ FIBA</p>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP ROLLING BASKETBALL -->
+  <button class="to-top" id="toTopBtn" type="button" aria-label="กลับขึ้นด้านบน">
+    <svg viewBox="0 0 48 48"><g id="toTopBall" style="transform-origin:24px 24px">
+      <circle cx="24" cy="24" r="21" fill="#F26B21" stroke="#0B1226" stroke-width="3"/>
+      <path d="M3 24h42M24 3v42M10 10c7 8 7 20 0 28M38 10c-7 8-7 20 0 28" stroke="#0B1226" stroke-width="2.5" fill="none"/>
+      </g><path d="M18 20l6-6 6 6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </button>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      /* =========================
+         DARK MODE (localStorage)
+         ========================= */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeIcon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
+        
+      }
+
+      applyTheme(root.getAttribute('data-theme'));
+      themeToggle.addEventListener('click', () => {
+        const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(t);
+        try { localStorage.setItem('hoop_theme_choice', t); } catch (_) {}
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        let c = null;
+        try { c = localStorage.getItem('hoop_theme_choice'); } catch (_) {}
+        if (!c) applyTheme(e.matches ? 'dark' : 'light');
+      });
+
+      /* =========================
+         MOBILE FULLSCREEN MENU
+         ========================= */
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOpen = document.getElementById('menuOpen');
+      const menuClose = document.getElementById('menuClose');
+
+      function setMenu(open) {
+        mobileMenu.classList.toggle('open', open);
+        mobileMenu.inert = !open;
+        menuOpen.setAttribute('aria-expanded', String(open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+        document.querySelectorAll('.skip-link,#navbar,#main,.footer,#toTopBtn').forEach(el => el.inert = open);
+        (open ? menuClose : menuOpen).focus({ preventScroll: true });
+      }
+      mobileMenu.inert = true;
+      menuOpen.addEventListener('click', () => setMenu(true));
+      menuClose.addEventListener('click', () => setMenu(false));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) setMenu(false);
+      });
+
+      /* =========================
+         SCROLL PROGRESS, TIMELINE BALL & TOP BUTTON
+         ========================= */
+      const readProgress = document.getElementById('readProgress');
+      const toTopBtn = document.getElementById('toTopBtn');
+      const toTopBall = document.getElementById('toTopBall');
+      const timelineWrap = document.getElementById('timelineWrap');
+      const tlFill = document.getElementById('tlFill');
+      const tlBall = document.getElementById('tlBall');
+
+      let scrollTicking = false;
+      function updateScrollUI() {
+        scrollTicking = false;
+        const y = window.scrollY || window.pageYOffset;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, y / maxScroll));
+        readProgress.style.transform = `scaleX(${pct})`;
+
+        toTopBtn.classList.toggle('show', y > 400);
+        if (!prefersReduced) {
+          toTopBall.style.transform = `rotate(${Math.round(pct * 1080)}deg)`;
+        }
+
+        if (timelineWrap) {
+          const rect = timelineWrap.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const total = Math.max(1, rect.height - 16);
+          const progressed = Math.min(total, Math.max(0, (vh * 0.58) - rect.top));
+          const ratio = progressed / total;
+          tlFill.style.transform = `scaleY(${ratio})`;
+          tlBall.style.transform = `translateY(${progressed}px) rotate(${prefersReduced ? 0 : ratio * 720}deg)`;
+        }
+      }
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      toTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+
+      /* =========================
+         HERO COUNT-UP NUMBERS
+         ========================= */
+      function runCounters() {
+        document.querySelectorAll('.stat-num[data-count]').forEach(el => {
+          const target = parseFloat(el.dataset.count);
+          const dec = parseInt(el.dataset.dec || '0', 10);
+          if (prefersReduced) {
+            el.textContent = target.toFixed(dec);
+            return;
+          }
+          const start = performance.now();
+          const dur = 1200;
+          function step(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (target * eased).toFixed(dec);
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      runCounters();
+
+      /* =========================
+         INTERSECTION OBSERVER (Reveal + Nav Highlight + 3x3 Accent Shift)
+         ========================= */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in-view');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => revealObs.observe(el));
+
+        const sections = document.querySelectorAll('section[data-section]');
+        const navLinks = document.querySelectorAll('#desktopNav a, #mobileNav a');
+        const secObs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const id = en.target.dataset.section;
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+            document.body.classList.toggle('theme-3x3', id === 'rules-3x3');
+          });
+        }, { rootMargin: '-38% 0px -50% 0px' });
+        sections.forEach(s => secObs.observe(s));
+      } else {
+        reveals.forEach(el => el.classList.add('in-view'));
+      }
+
+      /* =========================
+         DESKTOP 3D CARD TILT
+         ========================= */
+      if (isFinePointer && !prefersReduced) {
+        document.querySelectorAll('.tilt').forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(800px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-2px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* =========================
+         BENTO EXPANDABLE CARDS
+         ========================= */
+      document.querySelectorAll('.bento-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.bento-card');
+          const body = card.querySelector('.bento-body');
+          const isOpen = card.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          body.style.maxHeight = isOpen ? `${body.scrollHeight}px` : '0px';
+        });
+      });
+
+      /* =========================
+         INTERACTIVE COURT (5x5 / 3x3)
+         ========================= */
+      addEventListener('resize', () => document.querySelectorAll('.bento-card.open .bento-body').forEach(b => { b.style.maxHeight = b.scrollHeight + 'px'; }));
+      const zoneInfo = {
+        floor5: { dim: '5x5 • 28 × 15 ม.', title: 'พื้นที่นอกเส้น 3 แต้ม (สนามเต็ม)', desc: 'ขนาดสนามมาตรฐาน 28 × 15 ม. การยิงลงจากนอกเส้นโค้ง 6.75 ม. ได้ 3 แต้ม ช่วงมุมเป็นเส้นตรงห่างเส้นข้าง 0.90 ม.' },
+        arc5: { dim: '5x5 • รัศมี 6.75 ม.', title: 'เขตภายในเส้น 3 แต้ม (2 แต้ม)', desc: 'เส้นโค้งรัศมี 6.75 ม. ช่วงมุมเป็นเส้นตรงห่างเส้นข้าง 0.90 ม. ลูกที่ชู้ตลงภายในเขตนี้ได้ 2 แต้ม' },
+        key5: { dim: '5x5 • กว้าง 4.90 × ลึก 5.80 ม.', title: 'เขตใต้แป้น (Restricted Area)', desc: 'กว้าง 4.90 ม. ยาวถึงเส้นชู้ตโทษ 5.80 ม. ผู้เล่นฝ่ายรุกห้ามอยู่ในเขตนี้เกิน 3 วินาที' },
+        ft5: { dim: '5x5 • ห่างเส้นหลัง 5.80 ม.', title: 'เส้นชู้ตโทษและครึ่งวงกลม', desc: 'เส้นชู้ตโทษห่างเส้นหลัง 5.80 ม. การชู้ตโทษลงได้ 1 แต้ม' },
+        nc5: { dim: '5x5 • รัศมี 1.30 ม.', title: 'ครึ่งวงกลมใต้ห่วง (No-Charge)', desc: 'รัศมี 1.30 ม. จากใต้ห่วง ผู้เล่นรุกที่ลอยตัวเข้าหาห่วงแล้วชนผู้เล่นรับในเขตนี้ จะไม่ถูกเป่าฟาวล์ฝ่ายรุก เว้นแต่ใช้มือ แขน ขา หรือลำตัวผิดกติกา' },
+        center5: { dim: '5x5 • รัศมี 1.80 ม.', title: 'วงกลมกลางสนาม', desc: 'รัศมี 1.80 ม. ใช้สำหรับการจัมป์บอลเริ่มการแข่งขันควอเตอร์แรก' },
+        floor3: { dim: '3x3 • 15 × 11 ม.', title: 'พื้นที่นอกเส้นโค้ง (2 แต้ม)', desc: 'สนาม 3x3 เป็นครึ่งสนาม 15 × 11 ม. ห่วงเดียว ยิงลงจากนอกเส้นโค้ง 6.75 ม. ได้ 2 แต้ม และต้องพาบอลออกนอกเส้นนี้เพื่อเคลียร์บอล' },
+        arc3: { dim: '3x3 • รัศมี 6.75 ม.', title: 'เขตในเส้นโค้ง (1 แต้ม)', desc: 'ลูกที่ยิงลงภายในเส้นโค้ง 6.75 ม. ได้ 1 แต้ม ห้ามเลี้ยงหันหลังหรือข้างให้ห่วงเกิน 3 วินาทีหลังเคลียร์บอลแล้ว' },
+        key3: { dim: '3x3 • เขตใต้แป้น', title: 'เขตใต้แป้น', desc: 'พื้นที่ดวลรีบาวด์และเข้าทำแต้มระยะใกล้ (ได้ 1 แต้ม) ด้านบนเป็นเส้นชู้ตโทษห่างเส้นหลัง 5.80 ม.' },
+        ft3: { dim: '3x3 • 5.80 ม. จากเส้นหลัง', title: 'เส้นชู้ตโทษ 3x3', desc: 'จุดยืนยิงลูกโทษ (ได้ 1 แต้ม) เมื่อถูกฟาวล์ขณะชู้ตหรือทีมฟาวล์ครบตามเกณฑ์ (7 ครั้งขึ้นไป)' },
+        nc3: { dim: '3x3 • รัศมี 1.30 ม.', title: 'ครึ่งวงกลมใต้ห่วง', desc: 'ห่วงสูงมาตรฐาน 3.05 ม. ด้านใต้ห่วงเป็นครึ่งวงกลม No-Charge รัศมี 1.30 ม.' },
+        check3: { dim: '3x3 • จุดเริ่มหลังบอลตาย', title: 'จุดเช็กบอล (Check Ball)', desc: 'ทุกครั้งหลังบอลตาย ผู้เล่นจะแลกบอลกันนอกเส้นโค้งด้านบนก่อนเริ่มเล่นจังหวะใหม่' }
+      };
+
+      const tabCourt5 = document.getElementById('tabCourt5');
+      const tabCourt3 = document.getElementById('tabCourt3');
+      const svgCourt5 = document.getElementById('svgCourt5');
+      const svgCourt3 = document.getElementById('svgCourt3');
+      const courtDimLabel = document.getElementById('courtDimLabel');
+      const courtZoneTitle = document.getElementById('courtZoneTitle');
+      const courtZoneDesc = document.getElementById('courtZoneDesc');
+
+      function switchCourt(mode) {
+        const is5 = mode === '5x5';
+        tabCourt5.classList.toggle('active', is5);
+        tabCourt3.classList.toggle('active', !is5);
+        tabCourt5.setAttribute('aria-selected', String(is5));
+        tabCourt3.setAttribute('aria-selected', String(!is5));
+        svgCourt5.style.display = is5 ? 'block' : 'none';
+        svgCourt3.style.display = is5 ? 'none' : 'block';
+        document.querySelectorAll('.court-zone').forEach(z => z.classList.remove('active-zone'));
+        const info = zoneInfo[is5 ? 'floor5' : 'floor3'];
+        courtDimLabel.textContent = info.dim;
+        courtZoneTitle.textContent = is5 ? 'สนาม 5x5 • แตะโซนเพื่อดูรายละเอียด' : 'สนาม 3x3 • แตะโซนเพื่อดูรายละเอียด';
+        courtZoneDesc.textContent = info.desc;
+      }
+      document.querySelectorAll('.court-zone').forEach(z => {
+        z.setAttribute('tabindex', '0');
+        z.setAttribute('role', 'button');
+        z.setAttribute('aria-label', zoneInfo[z.dataset.zone].title);
+        z.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          z.dispatchEvent(new MouseEvent('click'));
+        });
+      });
+      tabCourt5.addEventListener('click', () => switchCourt('5x5'));
+      tabCourt3.addEventListener('click', () => switchCourt('3x3'));
+
+      document.querySelectorAll('.court-zone').forEach(zone => {
+        zone.addEventListener('click', () => {
+          const key = zone.dataset.zone;
+          document.querySelectorAll('.court-zone').forEach(z => z.classList.remove('active-zone'));
+          document.querySelectorAll(`.court-zone[data-zone="${key}"]`).forEach(z => z.classList.add('active-zone'));
+          const info = zoneInfo[key];
+          if (info) {
+            courtDimLabel.textContent = info.dim;
+            courtZoneTitle.textContent = info.title;
+            courtZoneDesc.textContent = info.desc;
+          }
+        });
+      });
+
+      /* =========================
+         POSITIONS INTERACTION
+         ========================= */
+      const posData = {
+        PG: { code: 'PG • Point Guard', title: 'คุมเกมและจ่ายบอล', desc: 'ผู้ถือบอลหลักของทีม อ่านแผนตั้งรับ เรียกเพลย์ และจ่ายบอลสร้างโอกาสให้เพื่อนร่วมทีมทำแต้ม' },
+        SG: { code: 'SG • Shooting Guard', title: 'ยิงวงนอกและสกอร์', desc: 'โดดเด่นด้านการยิงระยะไกล 3 แต้ม เคลื่อนที่หาช่องว่างรับบอลยิง และช่วยกดดันวงนอกในเกมรับ' },
+        SF: { code: 'SF • Small Forward', title: 'เล่นรอบด้าน (All-rounder)', desc: 'ทำได้ทั้งทะลวงเข้าใน ยิงระยะกลาง-ไกล รีบาวด์ และประกบตัวเก่งของคู่แข่งได้หลากหลายตำแหน่ง' },
+        PF: { code: 'PF • Power Forward', title: 'รีบาวด์และเล่นใกล้ห่วง', desc: 'แข็งแกร่งในพื้นที่ใกล้แป้น ช่วยสกรีน เก็บรีบาวด์ และทำแต้มทั้งใต้ห่วงและระยะกลาง' },
+        C:  { code: 'C • Center', title: 'ป้องกันใต้ห่วงและบล็อก', desc: 'ปราการหลักใกล้ห่วง เน้นคุมรีบาวด์ บล็อกลูกชู้ต และป้องกันพื้นที่ใต้แป้นไม่ให้คู่แข่งเข้าทำแต้มง่าย' }
+      };
+      const posCode = document.getElementById('posCode');
+      const posTitle = document.getElementById('posTitle');
+      const posDesc = document.getElementById('posDesc');
+
+      function selectPos(key) {
+        document.querySelectorAll('.pos-dot').forEach(d => d.classList.toggle('active', d.dataset.pos === key));
+        const p = posData[key];
+        posCode.textContent = p.code;
+        posTitle.textContent = p.title;
+        posDesc.textContent = p.desc;
+      }
+      document.querySelectorAll('.pos-dot').forEach(dot => {
+        dot.addEventListener('click', () => selectPos(dot.dataset.pos));
+        dot.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectPos(dot.dataset.pos);
+          }
+        });
+      });
+
+      /* =========================
+         GLOSSARY SEARCH (13 exact terms)
+         ========================= */
+      const glossary = [
+        { term: 'Assist', def: 'การส่งบอลให้เพื่อนทำแต้มได้สำเร็จโดยตรง' },
+        { term: 'Rebound', def: 'การเก็บลูกบอลที่เด้งพลาดออกจากห่วงหรือแป้น (มีทั้งรีบาวด์รุกและรับ)' },
+        { term: 'Block', def: 'การปัดลูกชู้ตของฝ่ายรุกไม่ให้พุ่งสู่ห่วงอย่างถูกต้องตามกติกา' },
+        { term: 'Steal', def: 'การแย่งหรือตัดลูกบอลจากการครอบครองของฝ่ายรุกได้สำเร็จ' },
+        { term: 'Turnover', def: 'การเสียการครองบอลให้คู่แข่งจากความผิดพลาด เช่น ส่งเสียหรือผิดระเบียบ' },
+        { term: 'Fast break', def: 'เกมสวนกลับเร็วเพื่อทำแต้มก่อนที่ฝ่ายรับจะกลับมายืนตั้งแนวป้องกันทัน' },
+        { term: 'Screen', def: 'การยืนกั้นตัวประกบให้เพื่อนร่วมทีมมีพื้นที่ว่างสำหรับเลี้ยงหรือยิง' },
+        { term: 'Pick and roll', def: 'การยืนบัง (Screen) แล้วหมุนตัววิ่งเข้าหาห่วงเพื่อรับบอลทำแต้ม' },
+        { term: 'And-one', def: 'ชู้ตลงห่วงพร้อมถูกฟาวล์ ทำให้ได้แต้มลูกนั้นและได้ชู้ตโทษเพิ่มอีก 1 ครั้ง' },
+        { term: 'Buzzer beater', def: 'ลูกยิงที่ปล่อยออกจากมือก่อนหมดเวลาและลงห่วงพอดีหลังเสียงออดดัง' },
+        { term: 'Check ball', def: 'ใน 3x3 หลังบอลตายผู้เล่นจะแลกบอลกันนอกเส้นโค้งด้านบนเพื่อเริ่มเล่นต่อ' },
+        { term: 'Clear', def: 'ใน 3x3 การเลี้ยงหรือส่งบอลออกนอกเส้นโค้ง 6.75 ม. หลังเสียแต้มหรือฝ่ายรับแย่งบอลได้' },
+        { term: 'Sudden death', def: 'รูปแบบตัดสินช่วงต่อเวลาที่ทำแต้มถึงเป้าก่อนชนะทันที เช่น 3x3 OT ใครได้ 2 แต้มก่อนชนะ' }
+      ];
+      const glossGrid = document.getElementById('glossGrid');
+      const glossSearch = document.getElementById('glossSearch');
+      const glossClear = document.getElementById('glossClear');
+
+      function renderGlossary(q = '') {
+        const kw = q.trim().toLowerCase();
+        const items = glossary.filter(g => g.term.toLowerCase().includes(kw) || g.def.toLowerCase().includes(kw));
+        glossGrid.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('p');
+          empty.style.color = 'var(--muted)';
+          empty.textContent = `ไม่พบคำศัพท์ที่ตรงกับ "${q}"`;
+          glossGrid.appendChild(empty);
+          return;
+        }
+        items.forEach(g => {
+          const card = document.createElement('article');
+          card.className = 'card gloss-card';
+          const h = document.createElement('h4');
+          h.textContent = g.term;
+          const p = document.createElement('p');
+          p.textContent = g.def;
+          card.append(h, p);
+          glossGrid.appendChild(card);
+        });
+      }
+      glossSearch.addEventListener('input', () => renderGlossary(glossSearch.value));
+      glossClear.addEventListener('click', () => { glossSearch.value = ''; renderGlossary(''); glossSearch.focus(); });
+      renderGlossary('');
+
+      /* =========================
+         CONFETTI CANVAS
+         ========================= */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cctx = confettiCanvas.getContext('2d');
+      let confettiRAF = null;
+
+      function launchConfetti() {
+        if (prefersReduced) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = w * dpr;
+        confettiCanvas.height = h * dpr;
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ['#F26B21', '#14C8B4', '#FFC83D', '#FFFFFF', '#FF5252'];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: w * 0.5 + (Math.random() - 0.5) * 200,
+          y: h * 0.3,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 4,
+          g: 0.28 + Math.random() * 0.14,
+          size: 6 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        if (confettiRAF) cancelAnimationFrame(confettiRAF);
+        let frames = 0;
+        function tick() {
+          cctx.clearRect(0, 0, w, h);
+          let alive = false;
+          pieces.forEach(p => {
+            p.vy += p.g;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            if (p.y < h + 24) alive = true;
+            cctx.save();
+            cctx.translate(p.x, p.y);
+            cctx.rotate(p.rot);
+            cctx.fillStyle = p.color;
+            cctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            cctx.restore();
+          });
+          frames++;
+          if (alive && frames < 260) {
+            confettiRAF = requestAnimationFrame(tick);
+          } else {
+            cctx.clearRect(0, 0, w, h);
+            confettiRAF = null;
+          }
+        }
+        confettiRAF = requestAnimationFrame(tick);
+      }
+
+      /* =========================
+         QUIZ (5x5: 10 Q, 3x3: 10 Q)
+         เกณฑ์แบ่งฉายาควิซ: 0–4 มือใหม่, 5–7 ตัวจริง, 8–10 กรรมการ
+         ========================= */
+      const quizBank = {
+        '5x5': [
+          { q: 'สนามบาสเกตบอล 5x5 มาตรฐาน FIBA มีขนาดเท่าไร?', a: '28 × 15 ม.', o: ['28 × 15 ม.', '26 × 14 ม.', '15 × 11 ม.', '30 × 16 ม.'], why: 'กติกา FIBA กำหนดสนาม 5x5 ขนาด 28 × 15 เมตร' },
+          { q: 'ความสูงของห่วงบาสมาตรฐานคือเท่าไร?', a: '3.05 ม.', o: ['3.05 ม.', '2.95 ม.', '3.15 ม.', '3.20 ม.'], why: 'ความสูงห่วงมาตรฐานคือ 3.05 เมตร ทั้ง 5x5 และ 3x3' },
+          { q: 'ใน 5x5 หากบอลโดนห่วงแล้วฝ่ายรุกเก็บรีบาวด์ได้เอง ช็อตคล็อกจะเริ่มใหม่ที่กี่วินาที?', a: '14 วินาที', o: ['14 วินาที', '12 วินาที', '20 วินาที', '24 วินาที'], why: 'ช็อตคล็อกปกติ 24 วินาที แต่เมื่อบอลโดนห่วงแล้วฝ่ายรุกเก็บได้เองจะเริ่มใหม่ที่ 14 วินาที' },
+          { q: 'การพาบอลข้ามแดนหลังสู่แดนหน้าใน 5x5 ต้องทำภายในกี่วินาที?', a: '8 วินาที', o: ['8 วินาที', '5 วินาที', '10 วินาที', '12 วินาที'], why: 'กติกา 5x5 กำหนด 8 วินาทีสำหรับพาบอลข้ามแดน' },
+          { q: 'ผู้เล่นใน 5x5 ฟาวล์ครบกี่ครั้งต้องออกจากสนาม?', a: '5 ครั้ง', o: ['5 ครั้ง', '4 ครั้ง', '6 ครั้ง', '3 ครั้ง'], why: 'ในกติกา FIBA 5x5 ผู้เล่นฟาวล์ครบ 5 ครั้งต้องออกจากเกม' },
+          { q: 'เมื่อทีมฟาวล์ครบ 4 ครั้งในควอเตอร์ ฟาวล์ต่อไป (คนถูกฟาวล์ไม่ได้ชู้ต และไม่ใช่ฟาวล์ฝ่ายรุก) ได้โทษอย่างไร?', a: 'ชู้ตโทษ 2 ครั้ง', o: ['ชู้ตโทษ 2 ครั้ง', 'ชู้ตโทษ 1 ครั้ง', 'ชู้ตโทษ 3 ครั้ง', 'ส่งบอลเข้าเล่นอย่างเดียว'], why: 'ครบ 4 ฟาวล์ทีมในควอเตอร์ ฟาวล์ต่อไปที่ไม่ได้ชู้ตจะได้ชู้ตโทษ 2 ครั้ง' },
+          { q: 'ตั้งแต่ 1 ต.ค. 2026 ฟาวล์ Unsportsmanlike ใน 5x5 ถูกแทนที่ด้วยฟาวล์ใด?', a: 'Disruptive และ Flagrant foul', o: ['Disruptive และ Flagrant foul', 'Double และ Clear foul', 'Technical และ Delay foul', 'Personal และ Hard foul'], why: 'กติกาใหม่ ต.ค. 2026 แยกเป็น Disruptive (ตัดจังหวะไม่รุนแรง) และ Flagrant (รุนแรง/อันตราย)' },
+          { q: 'ตามกติกา 2026 ใน 5x5 ผู้เล่นจะถูกตัดสิทธิ์เมื่อใด?', a: 'Flagrant 2 ครั้ง, Tech ประเภท 1 สองครั้ง หรืออย่างละ 1', o: ['Flagrant 2 ครั้ง, Tech ประเภท 1 สองครั้ง หรืออย่างละ 1', 'Disruptive 2 ครั้ง, Tech ประเภท 2 สองครั้ง หรืออย่างละ 1', 'Flagrant 2 ครั้ง, Tech ประเภท 2 สองครั้ง หรืออย่างละ 1', 'Disruptive 2 ครั้ง, Tech ประเภท 1 สองครั้ง หรืออย่างละ 1'], why: 'Flagrant และ Technical ประเภท 1 (พฤติกรรม) เป็นฟาวล์ที่นับรวมเพื่อตัดสิทธิ์' },
+          { q: 'ครึ่งหลังของเกม 5x5 แต่ละทีมมีเวลานอกกี่ครั้ง?', a: '3 ครั้ง (2 นาทีท้าย Q4 ใช้ได้ 2)', o: ['3 ครั้ง (2 นาทีท้าย Q4 ใช้ได้ 2)', '2 ครั้ง (2 นาทีท้าย Q4 ใช้ได้ 1)', '4 ครั้ง (2 นาทีท้าย Q4 ใช้ได้ 2)', '3 ครั้ง (2 นาทีท้าย Q4 ใช้ได้ 3)'], why: 'ครึ่งแรก 2 ครั้ง ครึ่งหลัง 3 ครั้ง แต่ 2 นาทีสุดท้ายของ Q4 ใช้ได้ไม่เกิน 2 ครั้ง' },
+          { q: 'ลูกบาสเกตบอล 5x5 สำหรับชายและหญิงใช้เบอร์ใด?', a: 'ชายเบอร์ 7 หญิงเบอร์ 6', o: ['ชายเบอร์ 7 หญิงเบอร์ 6', 'ชายเบอร์ 6 หญิงเบอร์ 5', 'เบอร์ 7 ทั้งคู่', 'ขนาดเบอร์ 6 น้ำหนักเบอร์ 7'], why: '5x5 ชายใช้เบอร์ 7 และหญิงใช้เบอร์ 6' }
+        ],
+        '3x3': [
+          { q: 'สนามแข่งขัน 3x3 มีขนาดเท่าไร?', a: '15 × 11 ม.', o: ['15 × 11 ม.', '28 × 15 ม.', '14 × 10 ม.', '16 × 12 ม.'], why: 'สนาม 3x3 เป็นครึ่งสนามขนาด 15 × 11 เมตร ห่วงเดียว' },
+          { q: 'ลูกบอล 3x3 อย่างเป็นทางการมีขนาดและน้ำหนักอย่างไร?', a: 'ขนาดเบอร์ 6 น้ำหนักเบอร์ 7', o: ['ขนาดเบอร์ 6 น้ำหนักเบอร์ 7', 'ขนาดเบอร์ 7 น้ำหนักเบอร์ 6', 'เบอร์ 7 มาตรฐาน', 'เบอร์ 5 มาตรฐาน'], why: 'ลูก 3x3 ใช้ขนาดเบอร์ 6 และน้ำหนักเบอร์ 7' },
+          { q: 'ในเวลาปกติของ 3x3 ใครทำถึงกี่แต้มก่อนจะชนะทันที?', a: '21 แต้ม', o: ['21 แต้ม', '15 แต้ม', '25 แต้ม', '11 แต้ม'], why: 'แข่ง 10 นาที หรือทีมที่ทำถึง 21 แต้มก่อนในเวลาปกติเป็นผู้ชนะ' },
+          { q: 'หากหมดเวลา 10 นาทีแล้วเสมอ ช่วงต่อเวลา 3x3 ตัดสินผู้ชนะอย่างไร?', a: 'พัก 1 นาที ใครได้ 2 แต้มก่อนชนะ', o: ['พัก 1 นาที ใครได้ 2 แต้มก่อนชนะ', 'ต่อเวลา 5 นาที', 'พัก 2 นาที ใครได้ 3 แต้มก่อนชนะ', 'ดวลชู้ตโทษ 5 ลูก'], why: 'เสมอพัก 1 นาที แล้วต่อเวลาแบบ Sudden death ใครทำ 2 แต้มก่อนชนะ' },
+          { q: 'ช็อตคล็อกของการแข่งขัน 3x3 คือกี่วินาที?', a: '12 วินาที', o: ['12 วินาที', '14 วินาที', '24 วินาที', '10 วินาที'], why: 'ช็อตคล็อก 3x3 คือ 12 วินาทีเพื่อให้เกมรวดเร็ว' },
+          { q: 'การยิงลงนอกเส้นโค้ง 6.75 ม. ใน 3x3 ได้กี่แต้ม?', a: '2 แต้ม', o: ['2 แต้ม', '3 แต้ม', '1 แต้ม', '4 แต้ม'], why: '3x3 คิดแต้มในเส้นและชู้ตโทษ 1 แต้ม นอกเส้นโค้ง 2 แต้ม' },
+          { q: 'ทีมหนึ่งมีผู้เล่น 3x3 รวมตัวสำรองทั้งหมดกี่คน และมีโค้ชข้างสนามหรือไม่?', a: '3 คน + สำรอง 1 คน ไม่มีโค้ชข้างสนาม', o: ['3 คน + สำรอง 1 คน ไม่มีโค้ชข้างสนาม', '3 คน + สำรอง 2 คน ไม่มีโค้ชข้างสนาม', '3 คน + สำรอง 1 คน มีโค้ชข้างสนามได้', '4 คน + สำรอง 1 คน มีโค้ชข้างสนามได้'], why: 'ทีมละ 3 คน สำรอง 1 คน และไม่มีโค้ชสั่งการจากข้างสนาม' },
+          { q: 'เวลานอกในเกม 3x3 มีสิทธิ์ทีมละกี่ครั้งและนานเท่าไร?', a: 'ทีมละ 1 ครั้ง 30 วินาที', o: ['ทีมละ 1 ครั้ง 30 วินาที', 'ทีมละ 2 ครั้ง 1 นาที', 'ทีมละ 1 ครั้ง 1 นาที', 'ไม่มีเวลานอก'], why: 'แต่ละทีมขอเวลานอกได้ 1 ครั้ง นาน 30 วินาที' },
+          { q: 'ฟาวล์ทีมครั้งที่ 10 ขึ้นไปใน 3x3 มีบทลงโทษอย่างไร?', a: 'ชู้ตโทษ 2 ครั้งและได้ครองบอล', o: ['ชู้ตโทษ 2 ครั้งและได้ครองบอล', 'ชู้ตโทษ 2 ครั้งอย่างเดียว', 'ชู้ตโทษ 1 ครั้งและได้ครองบอล', 'ชู้ตโทษ 3 ครั้ง'], why: 'ฟาวล์ทีมครั้งที่ 7–9 ชู้ตโทษ 2 ครั้ง แต่ครั้งที่ 10 ขึ้นไปได้ชู้ตโทษ 2 ครั้งและได้ครองบอลด้วย' },
+          { q: 'เมื่อผู้เล่นโดน Unsportsmanlike foul กี่ครั้งใน 3x3 จึงถูกตัดสิทธิ์?', a: '2 ครั้ง', o: ['2 ครั้ง', '1 ครั้ง', '3 ครั้ง', '5 ครั้ง'], why: '3x3 ไม่มีการออกเพราะฟาวล์บุคคลครบจำนวน แต่ได้ Unsportsmanlike 2 ครั้งจะถูกตัดสิทธิ์' }
+        ]
+      };
+
+      const quizArea = document.getElementById('quizArea');
+      let qState = null;
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function startQuiz(mode) {
+        qState = {
+          mode,
+          list: shuffle(quizBank[mode]).map(item => ({
+            q: item.q,
+            ans: item.a,
+            why: item.why,
+            opts: shuffle(item.o)
+          })),
+          idx: 0,
+          score: 0
+        };
+        renderQuizQ();
+      }
+
+      function renderQuizQ() {
+        const cur = qState.list[qState.idx];
+        const total = qState.list.length;
+        const pct = ((qState.idx) / total) * 100;
+        quizArea.innerHTML = '';
+
+        const meta = document.createElement('div');
+        meta.className = 'quiz-meta';
+        meta.innerHTML = `<span>โหมด ${qState.mode} • ข้อ ${qState.idx + 1}/${total}</span><span>คะแนน: ${qState.score}</span>`;
+
+        const track = document.createElement('div');
+        track.className = 'quiz-progress-track';
+        const fill = document.createElement('div');
+        fill.className = 'quiz-progress-fill';
+        fill.style.transform = `scaleX(${pct / 100})`;
+        track.appendChild(fill);
+
+        const qEl = document.createElement('h3');
+        qEl.className = 'quiz-q';
+        qEl.textContent = cur.q;
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-opts';
+        let answered = false;
+
+        cur.opts.forEach(optText => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const ok = optText === cur.ans;
+            if (ok) qState.score++;
+
+            optsWrap.querySelectorAll('button').forEach(b => {
+              b.disabled = true;
+              if (b.textContent === cur.ans) b.classList.add('correct');
+              else if (b === btn && !ok) b.classList.add('wrong');
+            });
+
+            fill.style.transform = `scaleX(${(qState.idx + 1) / total})`;
+            const exp = document.createElement('div');
+            exp.className = `quiz-explain${ok ? '' : ' wrong'}`;
+            exp.textContent = `${ok ? 'ถูกต้อง! ' : 'ยังไม่ถูก — '} ${cur.why}`;
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'btn btn-primary';
+            nextBtn.style.marginTop = '14px';
+            nextBtn.textContent = qState.idx + 1 < total ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน';
+            nextBtn.addEventListener('click', () => {
+              qState.idx++;
+              if (qState.idx < total) renderQuizQ();
+              else renderQuizResult();
+            });
+            quizArea.append(exp, nextBtn);
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        quizArea.append(meta, track, qEl, optsWrap);
+      }
+
+      function renderQuizResult() {
+        const s = qState.score;
+        const total = qState.list.length;
+        const rank = s >= 8 ? 'กรรมการ' : s >= 5 ? 'ตัวจริง' : 'มือใหม่';
+        const ringColor = s >= 8 ? '#18A957' : s >= 5 ? '#F26B21' : '#FFC83D';
+        const circ = 2 * Math.PI * 70;
+        const offset = circ * (1 - s / total);
+
+        quizArea.innerHTML = `
+          <div class="quiz-result">
+            <div class="score-ring-wrap">
+              <svg viewBox="0 0 168 168" width="168" height="168" aria-hidden="true">
+                <circle cx="84" cy="84" r="70" fill="none" stroke="var(--border)" stroke-width="14"/>
+                <circle id="resRing" cx="84" cy="84" r="70" fill="none" stroke="${ringColor}" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${circ.toFixed(2)}"
+                  transform="rotate(-90 84 84)" style="transition:stroke-dashoffset 0.9s cubic-bezier(0.22,1,0.36,1);"/>
+              </svg>
+              <div class="score-ring-text">${s}/${total}</div>
+            </div>
+            <div class="rank-badge">ฉายา: ${rank}</div>
+            <p style="color:var(--muted);margin-bottom:16px;">${s >= 8 ? 'สุดยอด! คุณแม่นกติกา FIBA ระดับกรรมการเลย 🎉' : s >= 5 ? 'เก่งมาก! ทบทวนอีกนิดก็ไประดับกรรมการได้แล้ว' : 'เริ่มต้นได้ดี ลองกลับไปอ่านสรุปด้านบนแล้วมาแก้ตัวใหม่ได้นะ!'}</p>
+            <button type="button" class="btn btn-primary" id="quizRetry">เล่นโหมด ${qState.mode} อีกครั้ง</button>
+          </div>
+        `;
+        requestAnimationFrame(() => {
+          const r = document.getElementById('resRing');
+          if (r) r.style.strokeDashoffset = offset.toFixed(2);
+        });
+        document.getElementById('quizRetry').addEventListener('click', () => startQuiz(qState.mode));
+        if (s >= 8) launchConfetti();
+      }
+
+      document.getElementById('quizStart5').addEventListener('click', () => startQuiz('5x5'));
+      document.getElementById('quizStart3').addEventListener('click', () => startQuiz('3x3'));
+
+      /* =========================
+         LIVE LED SCOREBOARD (performance.now() + rAF + Web Audio)
+         ========================= */
+      let audioCtx = null;
+      let sbMuted = false;
+
+      function ensureAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playBuzzer(duration = 0.75) {
+        if (sbMuted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+        gain.gain.setValueAtTime(0.18, now + duration - 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        const o1 = audioCtx.createOscillator();
+        const o2 = audioCtx.createOscillator();
+        o1.type = 'sawtooth';
+        o2.type = 'square';
+        o1.frequency.setValueAtTime(148, now);
+        o2.frequency.setValueAtTime(196, now);
+        o1.connect(filter);
+        o2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        o1.start(now); o2.start(now);
+        o1.stop(now + duration); o2.stop(now + duration);
+      }
+
+      const sb = {
+        mode: '5x5',
+        scoreA: 0, scoreB: 0,
+        foulsA: 0, foulsB: 0,
+        toUsedA: 0, toUsedB: 0,
+        toUsedQ4Last2A: 0, toUsedQ4Last2B: 0,
+        period: 1, // 1-4 for 5x5, 5+ = OT; 1 = Reg, 2 = OT for 3x3
+        otBaseA: 0, otBaseB: 0,
+        gameOver: false,
+        poss: 'L',
+        running: false,
+        gameMs: 600000,
+        shotMs: 24000,
+        shotMaxMs: 24000,
+        gameEndPerf: 0,
+        shotEndPerf: 0,
+        rafId: null,
+        alertText: '',
+        alertKind: ''
+      };
+
+      const sbMode5 = document.getElementById('sbMode5');
+      const sbMode3 = document.getElementById('sbMode3');
+      const elScoreA = document.getElementById('scoreA');
+      const elScoreB = document.getElementById('scoreB');
+      const elFoulDotsA = document.getElementById('foulDotsA');
+      const elFoulDotsB = document.getElementById('foulDotsB');
+      const elToDotsA = document.getElementById('toDotsA');
+      const elToDotsB = document.getElementById('toDotsB');
+      const elPeriod = document.getElementById('periodLabel');
+      const elClock = document.getElementById('gameClock');
+      const elShotVal = document.getElementById('shotVal');
+      const elShotArc = document.getElementById('shotArc');
+      const elAlert = document.getElementById('ledAlert');
+      const elToggle = document.getElementById('clockToggle');
+      const elPossWrap = document.getElementById('possWrap');
+      const elPossSym = document.getElementById('possSym');
+      const elNote = document.getElementById('sbRuleNote');
+      const btnA3 = document.getElementById('btnA3');
+      const btnB3 = document.getElementById('btnB3');
+      const btnShot24 = document.getElementById('btnShot24');
+      const btnShot14 = document.getElementById('btnShot14');
+      const btnShot12 = document.getElementById('btnShot12');
+      const SHOT_CIRC = 263.89;
+      const store = {};
+      const foulKey = () => sb.mode === '5x5' ? 'f' + Math.min(sb.period, 4) : 'f';
+      const toKey = () => sb.mode === '5x5' ? (sb.period <= 2 ? 'h1' : sb.period <= 4 ? 'h2' : 'ot' + sb.period) : 't';
+      function savePeriod() {
+        store['c' + sb.period] = [sb.gameMs, sb.shotMs, sb.shotMaxMs];
+        store[foulKey()] = [sb.foulsA, sb.foulsB];
+        store[toKey()] = [sb.toUsedA, sb.toUsedB];
+      }
+      function loadPeriod() {
+        const max = sb.mode === '5x5' ? 24000 : 12000;
+        [sb.gameMs, sb.shotMs, sb.shotMaxMs] = store['c' + sb.period] || [getPeriodMs(), max, max];
+        [sb.foulsA, sb.foulsB] = store[foulKey()] || [0, 0];
+        [sb.toUsedA, sb.toUsedB] = store[toKey()] || [0, 0];
+      }
+
+      function is3x3OT() {
+        return sb.mode === '3x3' && sb.period === 2;
+      }
+
+      function getToLimit() {
+        if (sb.mode === '3x3') return 1;
+        if (sb.period >= 5) return 1; // OT 1 per OT
+        return sb.period <= 2 ? 2 : 3; // H1: 2, H2: 3
+      }
+      function getPeriodMs() {
+        if (sb.mode === '3x3') return sb.period === 2 ? 0 : 600000;
+        return sb.period >= 5 ? 300000 : 600000;
+      }
+      function formatClock(ms) {
+        const clamped = Math.max(0, ms);
+        if (clamped < 60000 && clamped > 0) {
+          const sec = (clamped / 1000).toFixed(1);
+          return sec.padStart(4, '0');
+        }
+        const totalSec = Math.ceil(clamped / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function setAlert(text, kind = '') {
+        sb.alertText = text;
+        sb.alertKind = kind;
+        elAlert.textContent = text;
+        elAlert.className = 'led-alert' + (text ? ` show ${kind}` : '');
+      }
+
+      function makeDots(container, total, used, cls) {
+        container.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const d = document.createElement('span');
+          d.className = 'dot' + (i < used ? ` ${cls}` : '');
+          container.appendChild(d);
+        }
+      }
+
+      function checkPenaltyAlerts() {
+        if (sb.gameOver) return;
+        const nameA = document.getElementById('nameA').value || 'TEAM A';
+        const nameB = document.getElementById('nameB').value || 'TEAM B';
+        if (sb.mode === '5x5') {
+          const msgs = [];
+          if (sb.foulsA >= 4) msgs.push(`${nameA} ฟาวล์ครบ ${sb.foulsA} ครั้ง (ต่อไปไม่ชู้ต → ${nameB} ชู้ตโทษ 2 ครั้ง)`);
+          if (sb.foulsB >= 4) msgs.push(`${nameB} ฟาวล์ครบ ${sb.foulsB} ครั้ง (ต่อไปไม่ชู้ต → ${nameA} ชู้ตโทษ 2 ครั้ง)`);
+          setAlert(msgs.join(' | '), msgs.length ? 'danger' : '');
+        } else {
+          const msgs = [];
+          let kind = '';
+          if (sb.foulsA >= 10) { msgs.push(`${nameA} ฟาวล์ ${sb.foulsA} → ${nameB} ชู้ตโทษ 2 ครั้ง + ได้ครองบอล!`); kind = 'danger'; }
+          else if (sb.foulsA >= 7) { msgs.push(`${nameA} ฟาวล์ ${sb.foulsA} → ${nameB} ชู้ตโทษ 2 ครั้ง`); }
+          if (sb.foulsB >= 10) { msgs.push(`${nameB} ฟาวล์ ${sb.foulsB} → ${nameA} ชู้ตโทษ 2 ครั้ง + ได้ครองบอล!`); kind = 'danger'; }
+          else if (sb.foulsB >= 7) { msgs.push(`${nameB} ฟาวล์ ${sb.foulsB} → ${nameA} ชู้ตโทษ 2 ครั้ง`); }
+          setAlert(msgs.join(' | '), kind);
+        }
+      }
+
+      function renderSB() {
+        elScoreA.textContent = sb.scoreA;
+        elScoreB.textContent = sb.scoreB;
+        const maxFoulDots = sb.mode === '5x5' ? 4 : 10;
+        makeDots(elFoulDotsA, maxFoulDots, Math.min(sb.foulsA, maxFoulDots), 'foul-on');
+        makeDots(elFoulDotsB, maxFoulDots, Math.min(sb.foulsB, maxFoulDots), 'foul-on');
+        document.getElementById('foulNumA').textContent = sb.foulsA;
+        document.getElementById('foulNumB').textContent = sb.foulsB;
+        document.querySelectorAll('[data-score]:not([data-score$="-1"])').forEach(b => { b.disabled = sb.gameOver && sb.mode === '3x3'; });
+        const toLim = getToLimit();
+        makeDots(elToDotsA, toLim, Math.min(sb.toUsedA, toLim), 'to-on');
+        makeDots(elToDotsB, toLim, Math.min(sb.toUsedB, toLim), 'to-on');
+
+        elPeriod.textContent = sb.mode === '5x5'
+          ? (sb.period <= 4 ? `Q${sb.period}` : `OT${sb.period - 4}`)
+          : (sb.period === 1 ? 'เวลาปกติ' : 'OT');
+
+        elClock.textContent = is3x3OT() ? '--:--' : formatClock(sb.gameMs);
+        const sSec = Math.max(0, Math.ceil(sb.shotMs / 1000));
+        elShotVal.textContent = sb.shotMs <= 5000 && sb.shotMs > 0 ? (sb.shotMs / 1000).toFixed(1) : sSec;
+        const ratio = Math.min(1, Math.max(0, sb.shotMs / sb.shotMaxMs));
+        elShotArc.style.strokeDashoffset = (SHOT_CIRC * (1 - ratio)).toFixed(2);
+        elShotArc.style.stroke = sb.shotMs <= 5000 ? '#FF5252' : (sb.mode === '3x3' ? '#14C8B4' : '#FFC83D');
+        elToggle.textContent = sb.running ? '⏸ หยุด' : '▶ เริ่ม';
+        elPossSym.textContent = sb.poss === 'L' ? '◀' : '▶';
+      }
+
+      function stopClock() {
+        if (sb.running) {
+          const now = performance.now();
+          if (!is3x3OT()) sb.gameMs = Math.max(0, sb.gameEndPerf - now);
+          sb.shotMs = Math.max(0, sb.shotEndPerf - now);
+        }
+        sb.running = false;
+        if (sb.rafId) { cancelAnimationFrame(sb.rafId); sb.rafId = null; }
+        renderSB();
+      }
+
+      function clockTick(now) {
+        if (!sb.running) return;
+        if (!is3x3OT()) {
+          sb.gameMs = Math.max(0, sb.gameEndPerf - now);
+        }
+        sb.shotMs = Math.max(0, sb.shotEndPerf - now);
+
+        if (!is3x3OT() && sb.gameMs <= 0) {
+          sb.gameMs = 0; sb.shotMs = 0;
+          stopClock();
+          judge();
+          if (!sb.gameOver) playBuzzer(1.1);
+          return;
+        }
+        if (sb.shotMs <= 0) {
+          sb.shotMs = 0;
+          stopClock();
+          playBuzzer(0.75);
+          setAlert('หมดเวลาช็อตคล็อก!', 'danger');
+          return;
+        }
+        renderSB();
+        sb.rafId = requestAnimationFrame(clockTick);
+      }
+
+      function toggleClock() {
+        if (sb.gameOver) return;
+        ensureAudio();
+        if (sb.running) {
+          stopClock();
+        } else {
+          if (!is3x3OT() && sb.gameMs <= 0) return;
+          if (sb.shotMs <= 0) {
+            sb.shotMaxMs = sb.mode === '5x5' ? 24000 : 12000;
+            sb.shotMs = sb.shotMaxMs;
+          }
+          const now = performance.now();
+          if (!is3x3OT()) sb.gameEndPerf = now + sb.gameMs;
+          sb.shotEndPerf = now + sb.shotMs;
+          sb.running = true;
+          sb.rafId = requestAnimationFrame(clockTick);
+          renderSB();
+        }
+      }
+
+      function resetShot(sec) {
+        sb.shotMaxMs = sec * 1000;
+        sb.shotMs = sb.shotMaxMs;
+        if (sb.running) sb.shotEndPerf = performance.now() + sb.shotMs;
+        renderSB();
+      }
+
+      function switchSBMode(mode) {
+        if (mode === sb.mode || !confirm('เปลี่ยนโหมดแล้วข้อมูลเกมจะถูกล้าง ยืนยันไหม?')) return;
+        stopClock();
+        sb.mode = mode;
+        const is5 = mode === '5x5';
+        sbMode5.classList.toggle('active', is5);
+        sbMode3.classList.toggle('active', !is5);
+        btnA3.style.display = is5 ? 'inline-block' : 'none';
+        btnB3.style.display = is5 ? 'inline-block' : 'none';
+        btnShot24.style.display = is5 ? 'inline-block' : 'none';
+        btnShot14.style.display = is5 ? 'inline-block' : 'none';
+        btnShot12.style.display = is5 ? 'none' : 'inline-block';
+        elPossWrap.style.display = is5 ? 'flex' : 'none';
+        elNote.textContent = is5
+          ? 'กติกา 5x5: ควอเตอร์ละ 10 นาที • ต่อเวลา 5 นาที • ช็อตคล็อก 24/14 วินาที • 2 นาทีสุดท้าย Q4 ใช้เวลานอกได้ไม่เกิน 2 ครั้ง'
+          : 'กติกา 3x3: 10 นาที • ช็อตคล็อก 12 วินาที • ถึง 21 แต้มชนะทันที (เวลาปกติ) • OT พัก 1 นาที ใครได้ 2 แต้มก่อนชนะ • ฟาวล์ทีม 7–9 ชู้ตโทษ 2 / 10+ ชู้ตโทษ 2 + ครองบอล';
+        resetGame();
+      }
+
+      function resetGame() {
+        stopClock();
+        for (const k in store) delete store[k];
+        sb.otSet = false;
+        sb.scoreA = 0; sb.scoreB = 0;
+        sb.foulsA = 0; sb.foulsB = 0;
+        sb.toUsedA = 0; sb.toUsedB = 0;
+        sb.toUsedQ4Last2A = 0; sb.toUsedQ4Last2B = 0;
+        sb.period = 1;
+        sb.otBaseA = 0; sb.otBaseB = 0;
+        sb.gameOver = false;
+        sb.gameMs = getPeriodMs();
+        sb.shotMaxMs = sb.mode === '5x5' ? 24000 : 12000;
+        sb.shotMs = sb.shotMaxMs;
+        setAlert('');
+        renderSB();
+      }
+
+      function changePeriod(nextP) {
+        const target = sb.mode === '5x5' ? Math.max(1, nextP) : Math.max(1, Math.min(2, nextP));
+        if (target === sb.period) return;
+        stopClock();
+        savePeriod();
+        sb.period = target;
+        loadPeriod();
+        sb.gameOver = false;
+        const ot3 = is3x3OT();
+        if (ot3 && !sb.otSet) { sb.otSet = true; sb.otBaseA = sb.scoreA; sb.otBaseB = sb.scoreB; }
+        setAlert('');
+        judge();
+        if (ot3 && !sb.gameOver) setAlert('ช่วงต่อเวลา 3x3: พัก 1 นาที ใครทำได้ 2 แต้มก่อนชนะ!');
+      }
+
+      function judge() {
+        const a = sb.scoreA, b = sb.scoreB, three = sb.mode === '3x3';
+        const timeUp = !is3x3OT() && sb.gameMs <= 0;
+        const isFinal = three || sb.period >= 4;
+        const end = is3x3OT()
+          ? a - sb.otBaseA >= 2 || b - sb.otBaseB >= 2
+          : (three && (a >= 21 || b >= 21)) || (timeUp && isFinal && a !== b);
+        const was = sb.gameOver;
+        sb.gameOver = end;
+        if (end) {
+          stopClock();
+          const win = document.getElementById(a > b ? 'nameA' : 'nameB').value || (a > b ? 'TEAM A' : 'TEAM B');
+          setAlert(`${win} ชนะ! ${a}–${b}`, 'win');
+          if (!was) { playBuzzer(1.0); launchConfetti(); }
+        } else if (timeUp) {
+          setAlert(!isFinal ? 'หมดเวลา! กด › เพื่อไปควอเตอร์ถัดไป'
+            : three ? 'คะแนนเสมอ พัก 1 นาที แล้วกด OT (ใครได้ 2 แต้มก่อนชนะ)'
+            : 'คะแนนเสมอ กด OT เพื่อต่อเวลา 5 นาที', 'danger');
+        } else {
+          checkPenaltyAlerts();
+        }
+        renderSB();
+      }
+
+      sbMode5.addEventListener('click', () => switchSBMode('5x5'));
+      sbMode3.addEventListener('click', () => switchSBMode('3x3'));
+      document.getElementById('sbMute').addEventListener('click', e => {
+        sbMuted = !sbMuted;
+        e.currentTarget.setAttribute('aria-pressed', String(sbMuted));
+        e.currentTarget.textContent = sbMuted ? '🔇 เสียง: ปิด' : '🔊 เสียง: เปิด';
+      });
+      document.getElementById('sbBuzzer').addEventListener('click', () => playBuzzer(0.65));
+      document.getElementById('sbResetAll').addEventListener('click', () => { if (confirm('รีเซ็ตเกม? คะแนน ฟาวล์ และเวลาจะถูกล้าง')) resetGame(); });
+      document.getElementById('clockToggle').addEventListener('click', toggleClock);
+      document.getElementById('clockReset').addEventListener('click', () => {
+        stopClock();
+        if (!is3x3OT()) {
+          sb.gameMs = getPeriodMs();
+        } else {
+          sb.shotMaxMs = 12000;
+          sb.shotMs = 12000;
+        }
+        judge();
+      });
+      btnShot24.addEventListener('click', () => resetShot(24));
+      btnShot14.addEventListener('click', () => resetShot(14));
+      btnShot12.addEventListener('click', () => resetShot(12));
+      document.getElementById('periodPrev').addEventListener('click', () => changePeriod(sb.period - 1));
+      document.getElementById('periodNext').addEventListener('click', () => changePeriod(sb.period + 1));
+      document.getElementById('enterOT').addEventListener('click', () => changePeriod(sb.mode === '5x5' ? (sb.period < 5 ? 5 : sb.period + 1) : 2));
+      document.getElementById('possToggle').addEventListener('click', () => { sb.poss = sb.poss === 'L' ? 'R' : 'L'; renderSB(); });
+
+      document.querySelectorAll('[data-score]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [team, deltaStr] = btn.dataset.score.split(':');
+          const d = parseInt(deltaStr, 10);
+          if (team === 'A') sb.scoreA = Math.max(0, sb.scoreA + d);
+          else sb.scoreB = Math.max(0, sb.scoreB + d);
+          judge();
+        });
+      });
+
+      document.querySelectorAll('[data-foul]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [team, dStr] = btn.dataset.foul.split(':');
+          const d = parseInt(dStr, 10);
+          if (team === 'A') sb.foulsA = Math.max(0, sb.foulsA + d);
+          else sb.foulsB = Math.max(0, sb.foulsB + d);
+          renderSB();
+          checkPenaltyAlerts();
+        });
+      });
+
+      document.querySelectorAll('[data-to]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const team = btn.dataset.to;
+          const lim = getToLimit();
+          const teamName = document.getElementById(team === 'A' ? 'nameA' : 'nameB').value || (team === 'A' ? 'TEAM A' : 'TEAM B');
+          const used = team === 'A' ? sb.toUsedA : sb.toUsedB;
+          const inQ4Last2 = sb.mode === '5x5' && sb.period === 4 && sb.gameMs <= 120000;
+          const usedQ4 = team === 'A' ? sb.toUsedQ4Last2A : sb.toUsedQ4Last2B;
+
+          if (inQ4Last2 && usedQ4 >= 2) {
+            setAlert(`${teamName} ใช้เวลานอกครบ 2 ครั้งในช่วง 2 นาทีสุดท้ายของ Q4 แล้ว (ไม่นับครั้งที่ 3)`, 'danger');
+            return;
+          }
+          if (used >= lim) {
+            setAlert(`${teamName} ใช้เวลานอกครบ ${lim} ครั้งแล้ว`, 'danger');
+            return;
+          }
+
+          if (team === 'A') {
+            sb.toUsedA++;
+            if (inQ4Last2) sb.toUsedQ4Last2A++;
+          } else {
+            sb.toUsedB++;
+            if (inQ4Last2) sb.toUsedQ4Last2B++;
+          }
+          stopClock();
+          playBuzzer(0.35);
+          const q4Note = inQ4Last2 ? ` • ใช้ไปแล้ว ${usedQ4 + 1}/2 ใน 2 นาทีสุดท้าย Q4` : '';
+          setAlert(`เวลานอก ${teamName} (${sb.mode === '5x5' ? '1 นาที' : '30 วินาที'})${q4Note}`);
+          renderSB();
+        });
+      });
+
+      document.querySelectorAll('[data-unto]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.unto;
+          if (!sb['toUsed' + t]) return;
+          sb['toUsed' + t]--;
+          if ((sb.period === 3 || sb.period === 4) && sb['toUsedQ4Last2' + t]) sb['toUsedQ4Last2' + t]--;
+          setAlert('ยกเลิกเวลานอกครั้งล่าสุดแล้ว');
+          renderSB();
+        });
+      });
+
+      renderSB();
+    })();
+  </script>
+</body>
+</html>
